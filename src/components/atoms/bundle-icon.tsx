@@ -1,3 +1,4 @@
+import { bundleImagePath } from "@/image-paths";
 import type { BundleName } from "@/types";
 
 interface Props {
@@ -7,7 +8,7 @@ interface Props {
 const BundleIcon = (props: Props) => {
 	return (
 		<img
-			src={`/images/bundles/${props.bundle}.png`}
+			src={bundleImagePath(props.bundle)}
 			class="h-8 w-8 rendering-pixelated"
 			alt=""
 		/>

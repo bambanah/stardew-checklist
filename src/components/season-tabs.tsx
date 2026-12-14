@@ -10,8 +10,8 @@ import {
 	settingsStore,
 } from "@/store/settings-store";
 import { For } from "solid-js";
-import Button from "./atoms/Button";
-import SeasonIcon from "./atoms/SeasonIcon";
+import Button from "./atoms/button";
+import SeasonIcon from "./atoms/season-icon";
 
 const tabClass = (active: boolean) => [
 	"flex flex-col items-center justify-center gap-1 rounded-t-lg border-4 border-b-0 border-[#853605] px-2 py-2 font-display sm:flex-row sm:gap-2 sm:px-4 sm:text-lg",

@@ -333,7 +333,7 @@ export const ITEMS = {
 		seasons: [],
 		skills: ["farming"],
 		source: "Cows, Goats",
-		iconPath: "Milk",
+		iconPath: "milk",
 	},
 	large_milk: {
 		name: "Large Milk",
@@ -352,21 +352,21 @@ export const ITEMS = {
 		seasons: [],
 		skills: ["farming"],
 		source: "Drop from Chickens",
-		iconPath: "Egg",
+		iconPath: "egg",
 	},
 	large_egg_brown: {
 		name: "Large Brown Egg",
 		seasons: [],
 		skills: ["farming"],
 		source: "Drop from Brown Chickens",
-		iconPath: "Large_Brown_Egg",
+		iconPath: "large-brown-egg",
 	},
 	large_egg_white: {
 		name: "Large White Egg",
 		seasons: [],
 		skills: ["farming"],
 		source: "Drop from White Chickens",
-		iconPath: "Large_Egg",
+		iconPath: "large-egg",
 	},
 	dinosaur_mayonnaise: {
 		name: "Dinosaur Mayonnaise",

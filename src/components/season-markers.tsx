@@ -17,7 +17,7 @@ export default function SeasonMarkers(props: Props) {
 				<For each={seasons()}>
 					{(season) => (
 						<img
-							src={`/images/${season}_season_icon.png`}
+							src={`/images/${season}-season-icon.png`}
 							alt={season}
 							class="w-3.5 drop-shadow rendering-pixelated"
 						/>

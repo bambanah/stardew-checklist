@@ -1,6 +1,6 @@
 import { Skill } from "@/types";
 import { For } from "solid-js";
-import SkillIcon from "./atoms/SkillIcon";
+import SkillIcon from "./atoms/skill-icon";
 
 interface Props {
 	skills: readonly Skill[];

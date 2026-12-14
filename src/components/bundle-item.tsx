@@ -6,9 +6,9 @@ import {
 	unstoreItem,
 } from "@/store/item-store";
 import type { BundleItem, BundleName, Item } from "@/types";
-import ItemBadge from "./ItemBadge";
-import SeasonMarkers from "./SeasonMarkers";
-import ItemTooltip from "./atoms/ItemTooltip";
+import ItemBadge from "./item-badge";
+import SeasonMarkers from "./season-markers";
+import ItemTooltip from "./atoms/item-tooltip";
 
 interface Props {
 	bundleName: BundleName;

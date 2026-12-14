@@ -1,6 +1,6 @@
 import { Season } from "@/types";
 import { For } from "solid-js";
-import SeasonIcon from "./atoms/SeasonIcon";
+import SeasonIcon from "./atoms/season-icon";
 
 interface Props {
 	seasons: readonly Season[];

@@ -1,5 +1,6 @@
 import * as fs from "fs";
 import { ITEMS } from "../src/constants/items";
+import { itemImagePath } from "../src/image-paths";
 import { Item } from "../src/types";
 
 interface ImageInfoResponse {
@@ -10,9 +11,15 @@ interface ImageInfoResponse {
 
 const headers = { "User-Agent": "stardew-checklist-image-fetcher" };
 
-const downloadImage = async (localPath: string): Promise<string | void> => {
-	const imageName = localPath.split("/").slice(-1);
+const wikiImageName = (item: Item) =>
+	`${(item.iconPath?.split("-") ?? item.name.split(" "))
+		.map((word) => word[0].toUpperCase() + word.slice(1))
+		.join("_")}.png`;
 
+const downloadImage = async (
+	localPath: string,
+	imageName: string,
+): Promise<string | void> => {
 	const downloadUrl = await fetch(
 		`https://stardewvalleywiki.com/mediawiki/api.php?action=query&prop=imageinfo&iiprop=url&format=json&titles=File:${imageName}`,
 		{ headers },
@@ -37,18 +44,13 @@ const downloadImage = async (localPath: string): Promise<string | void> => {
 	return localPath;
 };
 
-const missingImages = Object.values(ITEMS)
-	.map((item: Item) => item.iconPath ?? item.name.replaceAll(" ", "_"))
-	.map(
-		(imageName) =>
-			`public/images${
-				imageName.startsWith("/") ? imageName : `/items/${imageName}.png`
-			}`,
-	)
-	.filter((imagePath) => {
-		return !fs.existsSync(imagePath);
-	});
+const missingImages = Object.values(ITEMS as Record<string, Item>)
+	.map((item) => ({
+		localPath: `public${itemImagePath(item)}`,
+		imageName: wikiImageName(item),
+	}))
+	.filter(({ localPath }) => !fs.existsSync(localPath));
 
-for (const image of missingImages) {
-	downloadImage(image);
+for (const { localPath, imageName } of missingImages) {
+	downloadImage(localPath, imageName);
 }

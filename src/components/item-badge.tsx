@@ -1,6 +1,7 @@
+import { itemImagePath } from "@/image-paths";
 import { Quality } from "@/types";
 import type { JSX } from "@solidjs/web";
-import ItemIcon from "./atoms/ItemIcon";
+import ItemIcon from "./atoms/item-icon";
 
 interface Props {
 	itemName: string;
@@ -13,13 +14,8 @@ interface Props {
 }
 
 const ItemBadge = (props: Props) => {
-	const url = () => {
-		if (props.iconPath?.startsWith("/")) return `/images/${props.iconPath}`;
-
-		return `/images/items/${
-			props.iconPath ?? props.itemName.replaceAll(" ", "_")
-		}.png`;
-	};
+	const url = () =>
+		itemImagePath({ name: props.itemName, iconPath: props.iconPath });
 
 	const shouldFade = () => props.itemStored || props.bundleComplete;
 
@@ -40,7 +36,7 @@ const ItemBadge = (props: Props) => {
 				{props.quality && props.quality !== "regular" && (
 					<img
 						class="absolute -bottom-0 -left-0 w-[40px]"
-						src={`/images/${props.quality}_quality_icon.png`}
+						src={`/images/${props.quality}-quality-icon.png`}
 					/>
 				)}
 				{props.itemStored && (

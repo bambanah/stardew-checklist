@@ -13,10 +13,10 @@ import type { Room, RoomName } from "@/types";
 import { BiSolidBadgeCheck } from "solid-icons/bi";
 import { FaSolidChevronDown } from "solid-icons/fa";
 import { For, Show } from "solid-js";
-import Bundle from "./Bundle";
-import PoolPicker from "./PoolPicker";
-import SlotPicker from "./SlotPicker";
-import Display from "./atoms/Display";
+import Bundle from "./bundle";
+import PoolPicker from "./pool-picker";
+import SlotPicker from "./slot-picker";
+import Display from "./atoms/display";
 
 interface Props {
 	room: Room & { id: RoomName };

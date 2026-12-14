@@ -35,7 +35,7 @@ body {
 	@apply m-0 p-0;
 	@apply bg-[#108afb] bg-cover bg-fixed rendering-pixelated;
 	@apply fill-stone-700 text-stone-700;
-	background-image: url("/images/stardewbackground.png");
+	background-image: url("/images/stardew-background.png");
 }
 
 @font-face {
@@ -57,7 +57,7 @@ body {
 @layer components {
 	.border-menu {
 		border-width: 10px 8px 8px 8px;
-		border-image: url("/images/menu_border.png");
+		border-image: url("/images/menu-border.png");
 		border-image-slice: 5 4 4 4;
 		border-radius: 10px;
 
@@ -65,7 +65,7 @@ body {
 	}
 
 	.item-container-empty {
-		border-image: url("/images/item_frame_empty.png");
+		border-image: url("/images/item-frame-empty.png");
 		border-width: 5px 5px 4px 4px;
 		border-image-slice: 5 5 4 4 fill;
 
@@ -73,7 +73,7 @@ body {
 	}
 
 	.item-container-full {
-		border-image: url("/images/item_frame_full.png");
+		border-image: url("/images/item-frame-full.png");
 		border-width: 5px 5px 4px 4px;
 		border-image-slice: 5 5 4 4 fill;
 

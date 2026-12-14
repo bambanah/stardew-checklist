@@ -2,9 +2,9 @@ import { shortBundleName } from "@/store/bundle-logic";
 import { togglePoolBundle } from "@/store/item-store";
 import type { BundleName, RoomName } from "@/types";
 import { For } from "solid-js";
-import BundleCard from "./atoms/BundleCard";
-import BundleIcon from "./atoms/BundleIcon";
-import Button from "./atoms/Button";
+import BundleCard from "./atoms/bundle-card";
+import BundleIcon from "./atoms/bundle-icon";
+import Button from "./atoms/button";
 
 interface Props {
 	room: RoomName;
