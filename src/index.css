@@ -35,7 +35,7 @@ body {
 	@apply m-0 p-0;
 	@apply bg-[#108afb] bg-cover bg-fixed rendering-pixelated;
 	@apply fill-stone-700 text-stone-700;
-	background-image: url("/images/stardew-background.png");
+	background-image: url("/images/stardew-background.webp");
 }
 
 @font-face {
