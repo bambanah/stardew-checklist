@@ -15,10 +15,10 @@ import { searchQuery } from "@/store/settings-store";
 import type { BundleName } from "@/types";
 import { FaSolidCircleCheck } from "solid-icons/fa";
 import { For, Show } from "solid-js";
-import BundleItem from "./BundleItem";
-import BundleCard from "./atoms/BundleCard";
-import Button from "./atoms/Button";
-import ProgressBar from "./atoms/ProgressBar";
+import BundleItem from "./bundle-item";
+import BundleCard from "./atoms/bundle-card";
+import Button from "./atoms/button";
+import ProgressBar from "./atoms/progress-bar";
 
 interface Props {
 	id: BundleName;

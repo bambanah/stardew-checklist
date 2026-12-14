@@ -1,6 +1,6 @@
 import type { JSX } from "@solidjs/web";
-import BundleNameContainer from "./BundleNameContainer";
-import Display from "./Display";
+import BundleNameContainer from "./bundle-name-container";
+import Display from "./display";
 
 interface Props {
 	title: JSX.Element;

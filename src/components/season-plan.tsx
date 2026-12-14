@@ -4,8 +4,8 @@ import { seasonPlan } from "@/store/season-logic";
 import { searchQuery } from "@/store/settings-store";
 import type { Season } from "@/types";
 import { For, Show } from "solid-js";
-import BundleItem from "./BundleItem";
-import Display from "./atoms/Display";
+import BundleItem from "./bundle-item";
+import Display from "./atoms/display";
 
 interface Props {
 	season: Season;

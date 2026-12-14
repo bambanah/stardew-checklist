@@ -10,28 +10,28 @@ const SeasonIcon = (props: Props) => {
 	const seasonIcons: Record<Season, JSX.Element> = {
 		spring: (
 			<img
-				src="/images/spring_season_icon.png"
+				src="/images/spring-season-icon.png"
 				class={["w-8 sm:w-6", props.class]}
 				title="Spring"
 			/>
 		),
 		summer: (
 			<img
-				src="/images/summer_season_icon.png"
+				src="/images/summer-season-icon.png"
 				class={["w-8 sm:w-6", props.class]}
 				title="Summer"
 			/>
 		),
 		fall: (
 			<img
-				src="/images/fall_season_icon.png"
+				src="/images/fall-season-icon.png"
 				class={["w-8 sm:w-6", props.class]}
 				title="Fall"
 			/>
 		),
 		winter: (
 			<img
-				src="/images/winter_season_icon.png"
+				src="/images/winter-season-icon.png"
 				class={["w-8 sm:w-6", props.class]}
 				title="Winter"
 			/>

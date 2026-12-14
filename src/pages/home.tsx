@@ -1,9 +1,9 @@
-import RoomSection from "@/components/RoomSection";
-import SeasonPlan from "@/components/SeasonPlan";
-import SeasonTabs from "@/components/SeasonTabs";
-import Display from "@/components/atoms/Display";
+import RoomSection from "@/components/room-section";
+import SeasonPlan from "@/components/season-plan";
+import SeasonTabs from "@/components/season-tabs";
+import Display from "@/components/atoms/display";
 import { ROOMS } from "@/constants/rooms";
-import Layout from "@/layouts/Layout";
+import Layout from "@/layouts/layout";
 import { roomMatchesSearch } from "@/store/item-store";
 import { isSearching, settingsStore } from "@/store/settings-store";
 import { RoomName } from "@/types";

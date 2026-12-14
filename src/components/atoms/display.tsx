@@ -1,4 +1,4 @@
-import Heading, { HeadingProps } from "./Heading";
+import Heading, { HeadingProps } from "./heading";
 
 const Display = (props: HeadingProps) => {
 	return (
