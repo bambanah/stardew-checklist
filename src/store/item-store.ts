@@ -1,15 +1,14 @@
 import { BUNDLES } from "@/constants/bundles";
 import { ITEMS } from "@/constants/items";
-import { ROOMS } from "@/constants/rooms";
-import type {
-	Bundle,
-	BundleItem,
-	BundleName,
-	BundleSlot,
-	ItemName,
-	Room,
-	RoomName,
-} from "@/types";
+import type { BundleItem, BundleName, ItemName, RoomName } from "@/types";
+import {
+	type RemixedSelections,
+	flattenSlots,
+	isBundleCompleteFor,
+	isRoomCompleteFor,
+	resolveBundle,
+	roomEntries,
+} from "./bundle-logic";
 import { persistentStore } from "./utils";
 
 export type StoredItem = {
@@ -43,37 +42,34 @@ export const unstoreItem = (bundleName: BundleName, itemName: string) => {
  */
 const [storedItems] = bundleStore;
 
-export const isBundleComplete = (bundleName: BundleName) => {
-	const itemsStoredInBundle = storedItems[bundleName]?.length ?? 0;
+const noSelections: RemixedSelections = { slots: {}, pools: {} };
 
-	return itemsStoredInBundle >= BUNDLES[bundleName].items_required;
-};
-
-export const isRoomComplete = (roomName: RoomName) => {
-	return [...ROOMS[roomName].bundles].every((bundle) =>
-		isBundleComplete(bundle),
+export const isBundleComplete = (bundleName: BundleName) =>
+	isBundleCompleteFor(
+		resolveBundle(bundleName, "normal"),
+		storedItems[bundleName] ?? [],
 	);
-};
+
+export const isRoomComplete = (roomName: RoomName) =>
+	isRoomCompleteFor(roomName, "normal", noSelections, storedItems);
 
 export const getItemSeasons = (item: BundleItem) => {
 	return [...ITEMS[typeof item === "string" ? item : item.item].seasons];
 };
 
-export const flattenSlots = (slots: readonly BundleSlot[]): BundleItem[] =>
-	slots.flatMap((slot) =>
-		typeof slot === "object" && "one_of" in slot ? slot.one_of : [slot],
-	);
-
-export const getBundlesInRoom = (room: Room) =>
-	room.bundles.map((bundleName) => {
-		const bundle: Bundle = BUNDLES[bundleName];
-		return {
-			id: bundleName,
-			name: bundle.name,
-			reward: bundle.reward,
-			items: flattenSlots(bundle.items),
-			items_required: bundle.items_required,
-		};
+export const getBundlesInRoom = (room: { id: RoomName }) =>
+	roomEntries(room.id, "normal", noSelections).flatMap((entry) => {
+		if (entry.kind !== "bundle") return [];
+		const bundle = resolveBundle(entry.id, "normal");
+		return [
+			{
+				id: entry.id,
+				name: BUNDLES[entry.id].name,
+				reward: bundle.reward,
+				items: flattenSlots(bundle.items),
+				items_required: bundle.items_required,
+			},
+		];
 	});
 
 export type NormalBundle = ReturnType<typeof getBundlesInRoom>[number];
