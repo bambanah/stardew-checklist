@@ -5,7 +5,9 @@
 	"scripts": {
 		"dev": "vite",
 		"build": "vite build",
-		"preview": "vite preview",
+		"preview": "pnpm build && wrangler dev",
+		"cf:deploy": "pnpm build && wrangler deploy",
+		"cf:preview": "pnpm build && wrangler preview",
 		"typecheck": "tsc",
 		"prepare": "husky",
 		"lint": "eslint . --fix",
@@ -36,7 +38,8 @@
 		"tsx": "4.23.16",
 		"typescript": "6.0.3",
 		"typescript-eslint": "8.75.0",
-		"vite": "8.4.2"
+		"vite": "8.4.2",
+		"wrangler": "4.173.1"
 	},
 	"engines": {
 		"node": ">=22.12.0"
