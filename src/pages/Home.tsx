@@ -5,7 +5,9 @@ import SeasonIcon from "@/components/atoms/SeasonIcon";
 import { ROOMS } from "@/constants/rooms";
 import { SEASONS } from "@/constants/seasons";
 import Layout from "@/layouts/Layout";
+import { bundleMode } from "@/store/item-store";
 import { settingsStore } from "@/store/settings-store";
+import type { BundleMode } from "@/store/bundle-logic";
 import { RoomName, Season } from "@/types";
 import { For, Show } from "solid-js";
 
@@ -15,6 +17,12 @@ export default function Home() {
 	const setActiveSeason = (season?: Season) => {
 		setSettings((draft) => {
 			draft.filterSeason = season;
+		});
+	};
+
+	const setBundleMode = (mode: BundleMode) => {
+		setSettings((draft) => {
+			draft.bundleMode = mode;
 		});
 	};
 
@@ -30,6 +38,18 @@ export default function Home() {
 			</div>
 			<div class="flex flex-col gap-4 md:gap-4">
 				<div class="border-menu bundle-background flex flex-col items-center gap-3 p-3">
+					<div class="flex w-full flex-wrap justify-center gap-2 md:gap-4">
+						<For each={["normal", "remixed"] as const}>
+							{(mode) => (
+								<Button
+									onClick={() => setBundleMode(mode)}
+									class={[bundleMode() !== mode && "opacity-50"]}
+								>
+									{mode === "normal" ? "Normal" : "Remixed"}
+								</Button>
+							)}
+						</For>
+					</div>
 					<div class="flex w-full flex-wrap justify-center gap-2 md:gap-4">
 						<For each={SEASONS}>
 							{(season) => (

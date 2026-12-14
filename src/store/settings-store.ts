@@ -1,8 +1,9 @@
+import type { BundleMode } from "@/store/bundle-logic";
 import { persistentStore } from "@/store/utils";
 import { RoomName, Season } from "@/types";
 
 export type Settings = {
-	bundleMode: "normal" | "remixed";
+	bundleMode: BundleMode;
 	collapsedRooms: RoomName[];
 	filterSeason?: Season;
 	filterSeasonExclusive?: boolean;
