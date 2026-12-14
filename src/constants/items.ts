@@ -356,7 +356,7 @@ export const ITEMS = {
 		source: "Preserves Jar product from Roe",
 	},
 	caviar: {
-		name: "Roe",
+		name: "Caviar",
 		seasons: [],
 		skills: ["farming"],
 		source: "Preserves Jar product from Sturgeon Roe",

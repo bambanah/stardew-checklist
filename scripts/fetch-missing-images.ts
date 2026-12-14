@@ -1,5 +1,4 @@
 import * as fs from "fs";
-import * as client from "https";
 import { ITEMS } from "../src/constants/items";
 import { Item } from "../src/types";
 
@@ -8,11 +7,15 @@ interface ImageInfoResponse {
 		pages: { imageinfo: { url: string }[] }[];
 	};
 }
+
+const headers = { "User-Agent": "stardew-checklist-image-fetcher" };
+
 const downloadImage = async (localPath: string): Promise<string | void> => {
 	const imageName = localPath.split("/").slice(-1);
 
 	const downloadUrl = await fetch(
-		`https://stardewcommunitywiki.com/mediawiki/api.php?action=query&prop=imageinfo&iiprop=url&format=json&titles=File:${imageName}`,
+		`https://stardewvalleywiki.com/mediawiki/api.php?action=query&prop=imageinfo&iiprop=url&format=json&titles=File:${imageName}`,
+		{ headers },
 	)
 		.then((res) => res.json())
 		.then((res: ImageInfoResponse) => {
@@ -24,24 +27,14 @@ const downloadImage = async (localPath: string): Promise<string | void> => {
 
 	if (!downloadUrl) return;
 
-	return new Promise((resolve, reject) => {
-		client.get(downloadUrl, (res) => {
-			if (res.statusCode === 200) {
-				res
-					.pipe(fs.createWriteStream(localPath))
-					.on("error", reject)
-					.once("close", () => {
-						console.log("Downloaded:", localPath);
-						resolve(localPath);
-					});
-			} else {
-				res.resume();
-				reject(
-					new Error(`Request Failed With a Status Code: ${res.statusCode}`),
-				);
-			}
-		});
-	});
+	const res = await fetch(downloadUrl, { headers });
+	if (!res.ok) {
+		throw new Error(`Request Failed With a Status Code: ${res.status}`);
+	}
+
+	fs.writeFileSync(localPath, Buffer.from(await res.arrayBuffer()));
+	console.log("Downloaded:", localPath);
+	return localPath;
 };
 
 const missingImages = Object.values(ITEMS)
