@@ -14,14 +14,11 @@ export const settingsStore = persistentStore<Settings>("settings", {
 });
 
 export const toggleRoomCollapsed = (roomName: RoomName) => {
-	const [state, setState] = settingsStore;
+	const [, setState] = settingsStore;
 
-	if (state.collapsedRooms.includes(roomName)) {
-		setState(
-			"collapsedRooms",
-			state.collapsedRooms.filter((room) => room !== roomName)
-		);
-	} else {
-		setState("collapsedRooms", [...state.collapsedRooms, roomName]);
-	}
+	setState((draft) => {
+		draft.collapsedRooms = draft.collapsedRooms.includes(roomName)
+			? draft.collapsedRooms.filter((room) => room !== roomName)
+			: [...draft.collapsedRooms, roomName];
+	});
 };

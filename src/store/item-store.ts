@@ -15,18 +15,19 @@ export const bundleStore = persistentStore<{
 }>("storedItems", {});
 
 export const storeItem = (bundleName: BundleName, itemName: string) => {
-	const [storedItems, setStoredItems] = bundleStore;
+	const [, setStoredItems] = bundleStore;
 
-	setStoredItems(bundleName, [...(storedItems[bundleName] ?? []), itemName]);
+	setStoredItems((draft) => {
+		draft[bundleName] = [...(draft[bundleName] ?? []), itemName];
+	});
 };
 
 export const unstoreItem = (bundleName: BundleName, itemName: string) => {
-	const [storedItems, setStoredItems] = bundleStore;
+	const [, setStoredItems] = bundleStore;
 
-	setStoredItems(
-		bundleName,
-		storedItems[bundleName]?.filter((item) => item !== itemName)
-	);
+	setStoredItems((draft) => {
+		draft[bundleName] = draft[bundleName]?.filter((item) => item !== itemName);
+	});
 };
 
 /**
@@ -42,7 +43,7 @@ export const isBundleComplete = (bundleName: BundleName) => {
 
 export const isRoomComplete = (roomName: RoomName) => {
 	return [...ROOMS[roomName].bundles].every((bundle) =>
-		isBundleComplete(bundle)
+		isBundleComplete(bundle),
 	);
 };
 

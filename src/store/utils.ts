@@ -1,17 +1,27 @@
-import { createEffect } from "solid-js";
-import { Store, SetStoreFunction, createStore } from "solid-js/store";
+import {
+	createEffect,
+	createRoot,
+	createStore,
+	type NoFn,
+	type Store,
+	type StoreSetter,
+} from "solid-js";
 
 export function persistentStore<T extends object>(
 	name: string,
-	init: T
-): [Store<T>, SetStoreFunction<T>] {
+	init: NoFn<T>,
+): [Store<T>, StoreSetter<T>] {
 	const localState = localStorage.getItem(name);
+	const initial: NoFn<T> = localState ? JSON.parse(localState) : init;
 
-	const [state, setState] = createStore<T>(
-		localState ? JSON.parse(localState) : init
-	);
+	return createRoot((): [Store<T>, StoreSetter<T>] => {
+		const [state, setState] = createStore<T>(initial);
 
-	createEffect(() => localStorage.setItem(name, JSON.stringify(state)));
+		createEffect(
+			() => JSON.stringify(state),
+			(json) => localStorage.setItem(name, json),
+		);
 
-	return [state, setState];
+		return [state, setState];
+	});
 }

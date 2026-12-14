@@ -1,11 +1,11 @@
-import classNames from "classnames";
+import type { JSX } from "@solidjs/web";
 
 type Size = "xs" | "sm" | "md" | "lg" | "xl";
 
 export interface HeadingProps {
 	size?: Size;
-	children: string | string[];
-	class?: string;
+	children: JSX.Element;
+	class?: JSX.ClassValue;
 }
 
 const Heading = (props: HeadingProps) => {
@@ -18,12 +18,7 @@ const Heading = (props: HeadingProps) => {
 	};
 
 	return (
-		<h1
-			class={classNames([
-				sizeStyles[props.size ?? "md"],
-				props.class ?? "font-serif",
-			])}
-		>
+		<h1 class={[sizeStyles[props.size ?? "md"], props.class ?? "font-serif"]}>
 			{props.children}
 		</h1>
 	);

@@ -1,6 +1,6 @@
 import { Season } from "@/types";
-import { For, lazy } from "solid-js";
-const SeasonIcon = lazy(() => import("./atoms/SeasonIcon"));
+import { For } from "solid-js";
+import SeasonIcon from "./atoms/SeasonIcon";
 
 interface Props {
 	seasons: readonly Season[];

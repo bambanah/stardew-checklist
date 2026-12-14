@@ -1,9 +1,12 @@
+import solid from "@solidjs/vite-plugin";
+import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite";
-import solidPlugin from "vite-plugin-solid";
-import tsConfigPaths from "vite-tsconfig-paths";
 
 export default defineConfig({
-	plugins: [solidPlugin(), tsConfigPaths()],
+	plugins: [solid(), tailwindcss()],
+	resolve: {
+		tsconfigPaths: true,
+	},
 	server: {
 		port: 3000,
 	},
