@@ -12,7 +12,7 @@ const downloadImage = async (localPath: string): Promise<string | void> => {
 	const imageName = localPath.split("/").slice(-1);
 
 	const downloadUrl = await fetch(
-		`https://stardewcommunitywiki.com/mediawiki/api.php?action=query&prop=imageinfo&iiprop=url&format=json&titles=File:${imageName}`
+		`https://stardewcommunitywiki.com/mediawiki/api.php?action=query&prop=imageinfo&iiprop=url&format=json&titles=File:${imageName}`,
 	)
 		.then((res) => res.json())
 		.then((res: ImageInfoResponse) => {
@@ -37,7 +37,7 @@ const downloadImage = async (localPath: string): Promise<string | void> => {
 			} else {
 				res.resume();
 				reject(
-					new Error(`Request Failed With a Status Code: ${res.statusCode}`)
+					new Error(`Request Failed With a Status Code: ${res.statusCode}`),
 				);
 			}
 		});
@@ -50,7 +50,7 @@ const missingImages = Object.values(ITEMS)
 		(imageName) =>
 			`public/images${
 				imageName.startsWith("/") ? imageName : `/items/${imageName}.png`
-			}`
+			}`,
 	)
 	.filter((imagePath) => {
 		return !fs.existsSync(imagePath);
