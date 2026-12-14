@@ -9,7 +9,7 @@ import {
 	selectedPoolBundles,
 	slotAlternatives,
 } from "./bundle-logic";
-import { matchesSearch, outstandingItems } from "./season-logic";
+import { matchesSearch, seasonItems } from "./season-logic";
 import { bundleMode, searchQuery } from "./settings-store";
 import { persistentStore } from "./utils";
 
@@ -114,8 +114,8 @@ export const isRoomComplete = (roomName: RoomName) =>
 export const getRoomEntries = (roomName: RoomName) =>
 	roomEntries(roomName, bundleMode(), remixedSelections[0]);
 
-export const getOutstandingItems = () =>
-	outstandingItems(bundleMode(), remixedSelections[0], activeItemStore()[0]);
+export const getSeasonItems = () =>
+	seasonItems(bundleMode(), remixedSelections[0], activeItemStore()[0]);
 
 export const bundleMatchesSearch = (bundleName: BundleName) =>
 	activeVariant(bundleName).items.some((slot) =>
