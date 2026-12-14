@@ -1,7 +1,7 @@
 import { ITEMS } from "@/constants/items";
 import {
-	bundleStore,
 	isBundleComplete,
+	isItemStored,
 	storeItem,
 	unstoreItem,
 } from "@/store/item-store";
@@ -12,6 +12,7 @@ import ItemTooltip from "./atoms/ItemTooltip";
 interface Props {
 	bundleName: BundleName;
 	item: BundleItem;
+	slotFilled?: boolean;
 }
 
 export default function BundleItem(props: Props) {
@@ -30,8 +31,9 @@ export default function BundleItem(props: Props) {
 
 	const itemDetails = () => ITEMS[itemId()] as Item;
 
-	const isStored = () =>
-		bundleStore[0][props.bundleName]?.includes(itemStoreId());
+	const isStored = () => isItemStored(props.bundleName, itemStoreId());
+
+	const isDone = () => isBundleComplete(props.bundleName) || props.slotFilled;
 
 	const showTooltip = (e: MouseEvent) => {
 		e.preventDefault();
@@ -68,8 +70,7 @@ export default function BundleItem(props: Props) {
 				}
 				class={[
 					"group flex items-center justify-between gap-2 rounded-sm p-2 transition-[color,fill] duration-75 md:p-1",
-					(isBundleComplete(props.bundleName) || isStored()) &&
-						"fill-stone-500 text-stone-500",
+					(isDone() || isStored()) && "fill-stone-500 text-stone-500",
 				]}
 				onMouseEnter={showTooltip}
 				onPointerMove={(e) => showTooltip(e)}
@@ -81,7 +82,7 @@ export default function BundleItem(props: Props) {
 					quantity={quantity()}
 					quality={quality()}
 					itemStored={isStored()}
-					bundleComplete={isBundleComplete(props.bundleName)}
+					bundleComplete={isDone()}
 				/>
 			</button>
 			<ItemTooltip ref={tooltipRef} item={itemDetails()} />

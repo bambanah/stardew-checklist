@@ -1,75 +1,123 @@
-import { BUNDLES } from "@/constants/bundles";
+import { ROOMS } from "@/constants/rooms";
 import { ITEMS } from "@/constants/items";
-import type { BundleItem, BundleName, ItemName, RoomName } from "@/types";
+import type { BundleItem, BundleName, Room, RoomName } from "@/types";
 import {
+	type BundleMode,
 	type RemixedSelections,
-	flattenSlots,
 	isBundleCompleteFor,
 	isRoomCompleteFor,
 	resolveBundle,
 	roomEntries,
 } from "./bundle-logic";
+import { settingsStore } from "./settings-store";
 import { persistentStore } from "./utils";
 
-export type StoredItem = {
-	bundle: BundleName;
-	item: ItemName;
-	quantity: number;
-};
+type ItemStore = { [key in BundleName]?: string[] };
 
-export const bundleStore = persistentStore<{
-	[key in BundleName]?: string[];
-}>("storedItems", {});
+export const bundleStore = persistentStore<ItemStore>("storedItems", {});
 
-export const storeItem = (bundleName: BundleName, itemName: string) => {
-	const [, setStoredItems] = bundleStore;
+export const remixedItemStore = persistentStore<ItemStore>(
+	"storedItemsRemixed",
+	{},
+);
+
+export const remixedSelections = persistentStore<RemixedSelections>(
+	"remixedSelections",
+	{ slots: {}, pools: {} },
+);
+
+const [settings] = settingsStore;
+
+export const bundleMode = (): BundleMode =>
+	settings.bundleMode === "remixed" ? "remixed" : "normal";
+
+const activeItemStore = () =>
+	bundleMode() === "remixed" ? remixedItemStore : bundleStore;
+
+export const storedItemsIn = (bundleName: BundleName): readonly string[] =>
+	activeItemStore()[0][bundleName] ?? [];
+
+export const isItemStored = (bundleName: BundleName, itemId: string) =>
+	storedItemsIn(bundleName).includes(itemId);
+
+export const storeItem = (bundleName: BundleName, itemId: string) => {
+	const [, setStoredItems] = activeItemStore();
 
 	setStoredItems((draft) => {
-		(draft[bundleName] ??= []).push(itemName);
+		const stored = draft[bundleName] ?? [];
+		if (!stored.includes(itemId)) draft[bundleName] = [...stored, itemId];
 	});
 };
 
-export const unstoreItem = (bundleName: BundleName, itemName: string) => {
-	const [, setStoredItems] = bundleStore;
+export const unstoreItem = (bundleName: BundleName, itemId: string) => {
+	const [, setStoredItems] = activeItemStore();
 
 	setStoredItems((draft) => {
-		draft[bundleName] = draft[bundleName]?.filter((item) => item !== itemName);
+		draft[bundleName] = draft[bundleName]?.filter((item) => item !== itemId);
 	});
 };
 
-/**
- * GETTERS
- */
-const [storedItems] = bundleStore;
+export const selectSlot = (
+	roomName: RoomName,
+	slotIndex: number,
+	bundleName: BundleName,
+) => {
+	const [, setSelections] = remixedSelections;
 
-const noSelections: RemixedSelections = { slots: {}, pools: {} };
+	setSelections((draft) => {
+		draft.slots[roomName] = {
+			...draft.slots[roomName],
+			[slotIndex]: bundleName,
+		};
+	});
+};
+
+export const clearSlot = (roomName: RoomName, slotIndex: number) => {
+	const [, setSelections] = remixedSelections;
+
+	setSelections((draft) => {
+		const slots = { ...draft.slots[roomName] };
+		delete slots[slotIndex];
+		draft.slots[roomName] = slots;
+	});
+};
+
+export const togglePoolBundle = (
+	roomName: RoomName,
+	bundleName: BundleName,
+) => {
+	const room: Room = ROOMS[roomName];
+	if (!room.remixed || !("pool" in room.remixed)) return;
+	const { pick } = room.remixed;
+	const [, setSelections] = remixedSelections;
+
+	setSelections((draft) => {
+		const selected = draft.pools[roomName] ?? [];
+		if (selected.includes(bundleName)) {
+			draft.pools[roomName] = selected.filter((id) => id !== bundleName);
+		} else if (selected.length < pick) {
+			draft.pools[roomName] = [...selected, bundleName];
+		}
+	});
+};
+
+export const activeVariant = (bundleName: BundleName) =>
+	resolveBundle(bundleName, bundleMode());
 
 export const isBundleComplete = (bundleName: BundleName) =>
-	isBundleCompleteFor(
-		resolveBundle(bundleName, "normal"),
-		storedItems[bundleName] ?? [],
-	);
+	isBundleCompleteFor(activeVariant(bundleName), storedItemsIn(bundleName));
 
 export const isRoomComplete = (roomName: RoomName) =>
-	isRoomCompleteFor(roomName, "normal", noSelections, storedItems);
+	isRoomCompleteFor(
+		roomName,
+		bundleMode(),
+		remixedSelections[0],
+		activeItemStore()[0],
+	);
+
+export const getRoomEntries = (roomName: RoomName) =>
+	roomEntries(roomName, bundleMode(), remixedSelections[0]);
 
 export const getItemSeasons = (item: BundleItem) => {
 	return [...ITEMS[typeof item === "string" ? item : item.item].seasons];
 };
-
-export const getBundlesInRoom = (room: { id: RoomName }) =>
-	roomEntries(room.id, "normal", noSelections).flatMap((entry) => {
-		if (entry.kind !== "bundle") return [];
-		const bundle = resolveBundle(entry.id, "normal");
-		return [
-			{
-				id: entry.id,
-				name: BUNDLES[entry.id].name,
-				reward: bundle.reward,
-				items: flattenSlots(bundle.items),
-				items_required: bundle.items_required,
-			},
-		];
-	});
-
-export type NormalBundle = ReturnType<typeof getBundlesInRoom>[number];
