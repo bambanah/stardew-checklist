@@ -1,20 +1,21 @@
 import type { Bundle } from "@/types";
 
-// If bundle has a different reward when remixed:
-// reward: ["Normal", "Remixed"]
 export const BUNDLES = {
 	spring_foraging: {
 		name: "Spring Foraging Bundle",
 		reward: "Spring Seeds (30)",
 		items: ["wild_horseradish", "daffodil", "leek", "dandelion"],
-		items_remixed: [
-			"wild_horseradish",
-			"daffodil",
-			"leek",
-			"dandelion",
-			"spring_onion",
-		],
 		items_required: 4,
+		remixed: {
+			items: [
+				"wild_horseradish",
+				"daffodil",
+				"leek",
+				"dandelion",
+				"spring_onion",
+			],
+			items_shown: 4,
+		},
 	},
 	summer_foraging: {
 		name: "Summer Foraging Bundle",
@@ -32,14 +33,11 @@ export const BUNDLES = {
 		name: "Winter Foraging Bundle",
 		reward: "Winter Seeds (30)",
 		items: ["winter_root", "crystal_fruit", "snow_yam", "crocus"],
-		items_remixed: [
-			"winter_root",
-			"crystal_fruit",
-			"snow_yam",
-			"crocus",
-			"holly",
-		],
 		items_required: 4,
+		remixed: {
+			items: ["winter_root", "crystal_fruit", "snow_yam", "crocus", "holly"],
+			items_shown: 4,
+		},
 	},
 	construction: {
 		name: "Construction Bundle",
@@ -55,9 +53,20 @@ export const BUNDLES = {
 	sticky: {
 		name: "Sticky Bundle",
 		reward: "Charcoal Kiln",
-		items: [],
-		items_remixed: [{ item: "sap", quantity: 500 }],
+		items: [{ item: "sap", quantity: 500 }],
 		items_required: 1,
+	},
+	forest: {
+		name: "Forest Bundle",
+		reward: "Charcoal Kiln",
+		items: [
+			{ item: "moss", quantity: 10 },
+			{ item: "fiber", quantity: 200 },
+			{ item: "acorn", quantity: 10 },
+			{ item: "maple_seed", quantity: 10 },
+		],
+		items_shown: 3,
+		items_required: 3,
 	},
 	exotic_foraging: {
 		name: "Exotic Foraging Bundle",
@@ -78,8 +87,7 @@ export const BUNDLES = {
 	wild_medicine: {
 		name: "Wild Medicine Bundle",
 		reward: "Cookout Kit (2)",
-		items: [],
-		items_remixed: [
+		items: [
 			{ item: "purple_mushroom", quantity: 5 },
 			{ item: "fiddlehead_fern", quantity: 5 },
 			{ item: "white_algae", quantity: 5 },
@@ -92,18 +100,37 @@ export const BUNDLES = {
 		reward: "Speed-Gro (20)",
 		items: ["parsnip", "green_bean", "cauliflower", "potato"],
 		items_required: 4,
+		remixed: {
+			items: [
+				"parsnip",
+				"green_bean",
+				"cauliflower",
+				"potato",
+				"kale",
+				"carrot",
+			],
+			items_shown: 4,
+		},
 	},
 	summer_crops: {
 		name: "Summer Crops Bundle",
 		reward: "Quality Sprinkler",
 		items: ["tomato", "hot_pepper", "blueberry", "melon"],
 		items_required: 4,
+		remixed: {
+			items: ["tomato", "hot_pepper", "blueberry", "melon", "summer_squash"],
+			items_shown: 4,
+		},
 	},
 	fall_crops: {
 		name: "Fall Crops Bundle",
 		reward: "Bee House",
 		items: ["corn", "eggplant", "pumpkin", "yam"],
 		items_required: 4,
+		remixed: {
+			items: ["corn", "eggplant", "pumpkin", "yam", "broccoli"],
+			items_shown: 4,
+		},
 	},
 	quality_crops: {
 		name: "Quality Crops Bundle",
@@ -114,26 +141,40 @@ export const BUNDLES = {
 			{ item: "pumpkin", quantity: 5, quality: "gold" },
 			{ item: "corn", quantity: 5, quality: "gold" },
 		],
-		items_remixed: [
-			{ item: "parsnip", quantity: 5, quality: "gold" },
-			{ item: "green_bean", quantity: 5, quality: "gold" },
-			{ item: "potato", quantity: 5, quality: "gold" },
-			{ item: "cauliflower", quantity: 5, quality: "gold" },
-			{ item: "melon", quantity: 5, quality: "gold" },
-			{ item: "blueberry", quantity: 5, quality: "gold" },
-			{ item: "hot_pepper", quantity: 5, quality: "gold" },
-			{ item: "pumpkin", quantity: 5, quality: "gold" },
-			{ item: "yam", quantity: 5, quality: "gold" },
-			{ item: "eggplant", quantity: 5, quality: "gold" },
-			{ item: "corn", quantity: 5, quality: "gold" },
-		],
 		items_required: 3,
+		remixed: {
+			items: [
+				{
+					one_of: [
+						{ item: "parsnip", quantity: 5, quality: "gold" },
+						{ item: "green_bean", quantity: 5, quality: "gold" },
+						{ item: "cauliflower", quantity: 5, quality: "gold" },
+						{ item: "potato", quantity: 5, quality: "gold" },
+					],
+				},
+				{
+					one_of: [
+						{ item: "melon", quantity: 5, quality: "gold" },
+						{ item: "hot_pepper", quantity: 5, quality: "gold" },
+						{ item: "blueberry", quantity: 5, quality: "gold" },
+					],
+				},
+				{
+					one_of: [
+						{ item: "pumpkin", quantity: 5, quality: "gold" },
+						{ item: "eggplant", quantity: 5, quality: "gold" },
+						{ item: "yam", quantity: 5, quality: "gold" },
+					],
+				},
+				{ item: "corn", quantity: 5, quality: "gold" },
+			],
+			items_shown: 4,
+		},
 	},
 	rare_crops: {
 		name: "Rare Crops Bundle",
 		reward: "Preserves Jar",
-		items: [],
-		items_remixed: ["ancient_fruit", "sweet_gem_berry"],
+		items: ["ancient_fruit", "sweet_gem_berry"],
 		items_required: 1,
 	},
 	animal: {
@@ -152,8 +193,7 @@ export const BUNDLES = {
 	fish_farmers: {
 		name: "Fish Farmer's Bundle",
 		reward: "Worm Bin",
-		items: [],
-		items_remixed: [
+		items: [
 			{ item: "roe", quantity: 15 },
 			{ item: "aged_roe", quantity: 15 },
 			"squid_ink",
@@ -163,14 +203,7 @@ export const BUNDLES = {
 	garden: {
 		name: "Garden Bundle",
 		reward: "Quality Sprinkler",
-		items: [],
-		items_remixed: [
-			"tulip",
-			"blue_jazz",
-			"summer_spangle",
-			"sunflower",
-			"fairy_rose",
-		],
+		items: ["tulip", "blue_jazz", "summer_spangle", "sunflower", "fairy_rose"],
 		items_required: 4,
 	},
 	artisan: {
@@ -195,8 +228,7 @@ export const BUNDLES = {
 	brewers: {
 		name: "Brewer's Bundle",
 		reward: "Keg",
-		items: [],
-		items_remixed: ["mead", "pale_ale", "wine", "juice", "green_tea"],
+		items: ["mead", "pale_ale", "wine", "juice", "green_tea"],
 		items_required: 4,
 	},
 	river_fish: {
@@ -249,8 +281,7 @@ export const BUNDLES = {
 	quality_fish: {
 		name: "Quality Fish Bundle",
 		reward: "Dish O' The Sea (5)",
-		items: [],
-		items_remixed: [
+		items: [
 			{ item: "largemouth_bass", quality: "gold" },
 			{ item: "shad", quality: "gold" },
 			{ item: "tuna", quality: "gold" },
@@ -261,8 +292,7 @@ export const BUNDLES = {
 	master_fishers: {
 		name: "Master Fisher's Bundle",
 		reward: "Dish O' The Sea (5)",
-		items: [],
-		items_remixed: ["lava_eel", "scorpion_carp", "octopus", "blobfish"],
+		items: ["lava_eel", "scorpion_carp", "octopus", "blobfish"],
 		items_required: 2,
 	},
 	blacksmiths: {
@@ -286,34 +316,28 @@ export const BUNDLES = {
 			"solar_essence",
 			"void_essence",
 		],
-		items_remixed: [
-			{ item: "slime", quantity: 99 },
-			{ item: "bat_wing", quantity: 10 },
-			"solar_essence",
-			"void_essence",
-			{ item: "bone_fragment", quantity: 10 },
-		],
 		items_required: 2,
+		remixed: {
+			items: [
+				{ item: "slime", quantity: 99 },
+				{ item: "bat_wing", quantity: 10 },
+				"solar_essence",
+				"void_essence",
+				{ item: "bone_fragment", quantity: 10 },
+			],
+			items_shown: 4,
+		},
 	},
 	treasure_hunters: {
 		name: "Treasure Hunter's Bundle",
 		reward: "Lucky Lunch",
-		items: [],
-		items_remixed: [
-			"amethyst",
-			"aquamarine",
-			"diamond",
-			"emerald",
-			"ruby",
-			"topaz",
-		],
+		items: ["amethyst", "aquamarine", "diamond", "emerald", "ruby", "topaz"],
 		items_required: 5,
 	},
 	engineers: {
 		name: "Engineer's Bundle",
 		reward: "Furnace (2)",
-		items: [],
-		items_remixed: [
+		items: [
 			"iridium_ore",
 			"battery_pack",
 			{ item: "refined_quartz", quantity: 5 },
@@ -344,21 +368,17 @@ export const BUNDLES = {
 			"aquamarine",
 			"red_cabbage",
 		],
-		items_remixed: [
-			"red_mushroom",
-			"beet",
-			"sea_urchin",
-			"amaranth",
-			"sunflower",
-			"starfruit",
-			"duck_feather",
-			"cactus_fruit",
-			"aquamarine",
-			"blueberry",
-			"red_cabbage",
-			"iridium_bar",
-		],
 		items_required: 6,
+		remixed: {
+			items: [
+				{ one_of: ["red_mushroom", "beet"] },
+				{ one_of: ["sea_urchin", "amaranth"] },
+				{ one_of: ["sunflower", "starfruit"] },
+				{ one_of: ["duck_feather", "cactus_fruit"] },
+				{ one_of: ["aquamarine", "blueberry"] },
+				{ one_of: ["red_cabbage", "iridium_bar"] },
+			],
+		},
 	},
 	field_research: {
 		name: "Field Research Bundle",
@@ -385,8 +405,7 @@ export const BUNDLES = {
 	childrens: {
 		name: "Children's Bundle",
 		reward: "Battery Pack (3)",
-		items: [],
-		items_remixed: [
+		items: [
 			{ item: "salmonberry", quantity: 10 },
 			"cookie",
 			"ancient_doll",
@@ -397,8 +416,7 @@ export const BUNDLES = {
 	foragers: {
 		name: "Forager's Bundle",
 		reward: "Tapper (3)",
-		items: [],
-		items_remixed: [
+		items: [
 			{ item: "salmonberry", quantity: 50 },
 			{ item: "blackberry", quantity: 50 },
 			{ item: "wild_plum", quantity: 15 },
@@ -408,13 +426,39 @@ export const BUNDLES = {
 	home_cooks: {
 		name: "Home Cook's Bundle",
 		reward: "Complete Breakfast (5)",
-		items: [],
-		items_remixed: [
+		items: [
 			{ item: "egg", quantity: 10 },
 			{ item: "milk", quantity: 10 },
 			{ item: "wheat_flour", quantity: 100 },
 		],
 		items_required: 3,
+	},
+	helpers: {
+		name: "Helper's Bundle",
+		reward: "Stardrop Tea",
+		items: ["prize_ticket", { item: "mystery_box", quantity: 5 }],
+		items_required: 2,
+	},
+	spirits_eve: {
+		name: "Spirit's Eve Bundle",
+		reward: "Complete Breakfast (5)",
+		items: [
+			"jack_o_lantern",
+			{ item: "corn", quantity: 10 },
+			{ item: "bat_wing", quantity: 10 },
+		],
+		items_required: 3,
+	},
+	winter_star: {
+		name: "Winter Star Bundle",
+		reward: "Mystery Box (3)",
+		items: [
+			{ item: "holly", quantity: 5 },
+			"plum_pudding",
+			"stuffing",
+			{ item: "powdermelon", quantity: 5 },
+		],
+		items_required: 2,
 	},
 	"2500": {
 		name: "2,500 Bundle",

@@ -12,14 +12,16 @@ export const ROOMS = {
 			"construction",
 			"exotic_foraging",
 		],
-		remixed_bundles: [
-			"spring_foraging",
-			"summer_foraging",
-			"fall_foraging",
-			"winter_foraging",
-			["construction", "sticky"],
-			["exotic_foraging", "wild_medicine"],
-		],
+		remixed: {
+			slots: [
+				"spring_foraging",
+				"summer_foraging",
+				"fall_foraging",
+				"winter_foraging",
+				["construction", "sticky", "forest"],
+				["exotic_foraging", "wild_medicine"],
+			],
+		},
 	},
 	pantry: {
 		name: "Pantry",
@@ -32,14 +34,16 @@ export const ROOMS = {
 			"animal",
 			"artisan",
 		],
-		remixed_bundles: [
-			"spring_crops",
-			"summer_crops",
-			"fall_crops",
-			["quality_crops", "rare_crops"],
-			["animal", "fish_farmers", "garden"],
-			["artisan", "brewers"],
-		],
+		remixed: {
+			slots: [
+				"spring_crops",
+				"summer_crops",
+				"fall_crops",
+				["quality_crops", "rare_crops"],
+				["animal", "fish_farmers", "garden"],
+				["artisan", "brewers"],
+			],
+		},
 	},
 	fish_tank: {
 		name: "Fish Tank",
@@ -52,22 +56,24 @@ export const ROOMS = {
 			"crab_pot",
 			"specialty_fish",
 		],
-		remixed_bundles: [
-			"river_fish",
-			"lake_fish",
-			"ocean_fish",
-			"night_fishing",
-			"crab_pot",
-			["specialty_fish", "quality_fish", "master_fishers"],
-		],
+		remixed: {
+			slots: [
+				"river_fish",
+				"lake_fish",
+				"ocean_fish",
+				"night_fishing",
+				"crab_pot",
+				["specialty_fish", "quality_fish", "master_fishers"],
+			],
+		},
 	},
 	boiler_room: {
 		name: "Boiler Room",
 		reward: "Minecarts Required",
 		bundles: ["blacksmiths", "geologists", "adventurers"],
-		remixed_bundles: {
-			total: 3,
-			bundles: [
+		remixed: {
+			pick: 3,
+			pool: [
 				"blacksmiths",
 				"geologists",
 				"adventurers",
@@ -80,9 +86,9 @@ export const ROOMS = {
 		name: "Bulletin Board",
 		reward: "Friendship",
 		bundles: ["chefs", "dye", "field_research", "fodder", "enchanters"],
-		remixed_bundles: {
-			total: 5,
-			bundles: [
+		remixed: {
+			pick: 5,
+			pool: [
 				"chefs",
 				"dye",
 				"field_research",
@@ -91,6 +97,9 @@ export const ROOMS = {
 				"childrens",
 				"foragers",
 				"home_cooks",
+				"helpers",
+				"spirits_eve",
+				"winter_star",
 			],
 		},
 	},
