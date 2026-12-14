@@ -41,24 +41,24 @@ export default function BundleItem(props: Props) {
 
 		if (!tooltipRef) return;
 
-		if (e.type === "mouseenter") {
-			tooltipRef.style.display = "block";
-		} else if (e.type === "mouseleave") {
+		if (e.type === "mouseleave") {
 			tooltipRef.style.display = "none";
-		} else if (e.type === "pointermove") {
-			const gapToCursor = 10;
-			const rightMargin = 280;
-
-			if (e.pageX > document.body.clientWidth - rightMargin) {
-				tooltipRef.style.left = "inherit";
-				tooltipRef.style.right = document.body.clientWidth - e.pageX + "px";
-			} else {
-				tooltipRef.style.left = e.pageX + "px";
-				tooltipRef.style.right = "inherit";
-			}
-
-			tooltipRef.style.top = e.pageY + gapToCursor + "px";
+			return;
 		}
+
+		const gapToCursor = 10;
+		const rightMargin = 280;
+
+		if (e.pageX > document.body.clientWidth - rightMargin) {
+			tooltipRef.style.left = "inherit";
+			tooltipRef.style.right = document.body.clientWidth - e.pageX + "px";
+		} else {
+			tooltipRef.style.left = e.pageX + "px";
+			tooltipRef.style.right = "inherit";
+		}
+
+		tooltipRef.style.top = e.pageY + gapToCursor + "px";
+		tooltipRef.style.display = "block";
 	};
 
 	return (

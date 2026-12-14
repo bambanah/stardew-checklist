@@ -13,7 +13,6 @@ const ItemIcon = (props: Props) => {
 				props.shouldFade && "opacity-50",
 			]}
 			aria-label={props.itemName}
-			title={props.itemName}
 		/>
 	);
 };
