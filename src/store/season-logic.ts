@@ -17,11 +17,13 @@ import {
 	resolveBundle,
 	roomEntries,
 	slotAlternatives,
+	storeId,
 } from "./bundle-logic";
 
-export type OutstandingItem = {
+export type SeasonItem = {
 	bundle: BundleName;
 	item: BundleItem;
+	stored: boolean;
 };
 
 const nextSeason = (season: Season) =>
@@ -56,41 +58,45 @@ export const matchesSearch = (
 	);
 };
 
-export const outstandingItems = (
+export const seasonItems = (
 	mode: BundleMode,
 	selections: RemixedSelections,
 	stored: StoredItems,
-): OutstandingItem[] =>
+): SeasonItem[] =>
 	(Object.keys(ROOMS) as RoomName[]).flatMap((room) =>
 		roomEntries(room, mode, selections).flatMap((entry) => {
 			if (entry.kind !== "bundle") return [];
 			const variant = resolveBundle(entry.id, mode);
 			const storedIds = stored[entry.id] ?? [];
-			if (isBundleCompleteFor(variant, storedIds)) return [];
-			return variant.items
-				.filter((slot) => !isSlotFilled(slot, storedIds))
-				.flatMap(slotAlternatives)
-				.map((item) => ({ bundle: entry.id, item }));
+			const complete = isBundleCompleteFor(variant, storedIds);
+			return variant.items.flatMap((slot) => {
+				const filled = isSlotFilled(slot, storedIds);
+				return slotAlternatives(slot).flatMap((item) => {
+					const isStored = storedIds.includes(storeId(item));
+					if (!isStored && (complete || filled)) return [];
+					return [{ bundle: entry.id, item, stored: isStored }];
+				});
+			});
 		}),
 	);
 
 export const seasonPlan = (
-	outstanding: readonly OutstandingItem[],
+	items: readonly SeasonItem[],
 	season: Season,
 	query = "",
 ) => {
-	const available = outstanding.filter(
+	const available = items.filter(
 		(o) =>
 			isAvailableIn(o.item, season) && matchesSearch(query, o.item, o.bundle),
 	);
 	const leaving = available.filter((o) => leavesAfter(o.item, season));
-	const byBundle = new Map<BundleName, OutstandingItem[]>();
+	const byBundle = new Map<BundleName, SeasonItem[]>();
 	for (const o of available) {
 		if (leaving.includes(o)) continue;
 		byBundle.set(o.bundle, [...(byBundle.get(o.bundle) ?? []), o]);
 	}
 	return {
-		count: available.length,
+		count: available.filter((o) => !o.stored).length,
 		leaving,
 		byBundle: [...byBundle.entries()],
 	};

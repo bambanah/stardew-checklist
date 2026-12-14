@@ -1,5 +1,5 @@
 import { SEASONS } from "@/constants/seasons";
-import { getOutstandingItems } from "@/store/item-store";
+import { getSeasonItems } from "@/store/item-store";
 import { seasonPlan } from "@/store/season-logic";
 import {
 	bundleMode,
@@ -39,7 +39,7 @@ export default function SeasonTabs() {
 							<SeasonIcon season={season} />
 							<span class="hidden capitalize sm:inline">{season}</span>
 							<span class="rounded-full bg-stone-800 px-1.5 text-xs text-white sm:px-2">
-								{seasonPlan(getOutstandingItems(), season, searchQuery()).count}
+								{seasonPlan(getSeasonItems(), season, searchQuery()).count}
 							</span>
 						</button>
 					)}

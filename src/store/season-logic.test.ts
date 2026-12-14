@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { matchesSearch, outstandingItems, seasonPlan } from "./season-logic";
+import { matchesSearch, seasonItems, seasonPlan } from "./season-logic";
 
 const noSelections = { slots: {}, pools: {} };
 const names = (items: { item: unknown }[]) =>
@@ -9,10 +9,7 @@ const names = (items: { item: unknown }[]) =>
 
 describe("season plan", () => {
 	it("puts items that leave after this season on top, and everything else under its bundle", () => {
-		const plan = seasonPlan(
-			outstandingItems("normal", noSelections, {}),
-			"summer",
-		);
+		const plan = seasonPlan(seasonItems("normal", noSelections, {}), "summer");
 
 		expect(names(plan.leaving)).toContain("spice_berry");
 		expect(names(plan.leaving)).not.toContain("grape");
@@ -25,11 +22,30 @@ describe("season plan", () => {
 		expect(plan.byBundle.some(([id]) => id === "construction")).toBe(true);
 	});
 
-	it("leaves out stored items and completed bundles", () => {
+	it("keeps checked items in place", () => {
 		const plan = seasonPlan(
-			outstandingItems("normal", noSelections, {
+			seasonItems("normal", noSelections, {
+				summer_foraging: ["spice_berry"],
+				construction: ["wood:0"],
+			}),
+			"summer",
+		);
+		const leaving = plan.leaving.filter((o) => o.bundle === "summer_foraging");
+		const construction = plan.byBundle.find(
+			([id]) => id === "construction",
+		)?.[1];
+
+		expect(leaving.map((o) => o.stored)).toEqual([true, false]);
+		expect(construction?.map((o) => o.stored).slice(0, 2)).toEqual([
+			true,
+			false,
+		]);
+	});
+
+	it("leaves out unchecked items of completed bundles", () => {
+		const plan = seasonPlan(
+			seasonItems("normal", noSelections, {
 				summer_foraging: ["grape", "spice_berry", "sweet_pea"],
-				summer_crops: ["tomato"],
 			}),
 			"summer",
 		);
@@ -38,10 +54,9 @@ describe("season plan", () => {
 			...plan.byBundle.flatMap(([, items]) => items),
 		];
 
-		expect(all.some((o) => o.bundle === "summer_foraging")).toBe(false);
-		expect(names(all.filter((o) => o.bundle === "summer_crops"))).not.toContain(
-			"tomato",
-		);
+		expect(
+			all.filter((o) => o.bundle === "summer_foraging").every((o) => o.stored),
+		).toBe(true);
 	});
 });
 
