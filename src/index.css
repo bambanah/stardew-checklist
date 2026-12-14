@@ -11,6 +11,13 @@
 	--color-stardew-yellow-600: #fafabf;
 }
 
+@layer base {
+	button:not(:disabled),
+	[role="button"]:not(:disabled) {
+		cursor: pointer;
+	}
+}
+
 @utility rendering-pixelated {
 	image-rendering: pixelated;
 }

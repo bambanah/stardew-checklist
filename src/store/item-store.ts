@@ -18,7 +18,7 @@ export const storeItem = (bundleName: BundleName, itemName: string) => {
 	const [, setStoredItems] = bundleStore;
 
 	setStoredItems((draft) => {
-		draft[bundleName] = [...(draft[bundleName] ?? []), itemName];
+		(draft[bundleName] ??= []).push(itemName);
 	});
 };
 
