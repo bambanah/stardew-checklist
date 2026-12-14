@@ -1,11 +1,10 @@
-import { BUNDLES } from "@/constants/bundles";
+import { shortBundleName } from "@/store/bundle-logic";
 import { selectSlot } from "@/store/item-store";
 import type { BundleName, RoomName } from "@/types";
 import { For } from "solid-js";
+import BundleCard from "./atoms/BundleCard";
 import BundleIcon from "./atoms/BundleIcon";
-import BundleNameContainer from "./atoms/BundleNameContainer";
 import Button from "./atoms/Button";
-import Display from "./atoms/Display";
 
 interface Props {
 	room: RoomName;
@@ -15,10 +14,7 @@ interface Props {
 
 export default function SlotPicker(props: Props) {
 	return (
-		<div class="bundle-items-container box-content flex w-full flex-col gap-2 p-1 shadow-lg sm:w-[23rem]">
-			<BundleNameContainer>
-				<Display size="sm">Which bundle is here?</Display>
-			</BundleNameContainer>
+		<BundleCard title="Which bundle is here?" class="shadow-lg">
 			<div class="flex flex-col gap-2 p-1">
 				<For each={props.options}>
 					{(bundle) => (
@@ -26,11 +22,11 @@ export default function SlotPicker(props: Props) {
 							onClick={() => selectSlot(props.room, props.slotIndex, bundle)}
 						>
 							<BundleIcon bundle={bundle} />
-							{BUNDLES[bundle].name}
+							{shortBundleName(bundle)}
 						</Button>
 					)}
 				</For>
 			</div>
-		</div>
+		</BundleCard>
 	);
 }

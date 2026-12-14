@@ -1,6 +1,5 @@
-import type { BundleMode } from "@/store/bundle-logic";
 import { persistentStore } from "@/store/utils";
-import { RoomName, Season } from "@/types";
+import type { BundleMode, RoomName, Season } from "@/types";
 
 export type Settings = {
 	bundleMode: BundleMode;
@@ -21,5 +20,16 @@ export const toggleRoomCollapsed = (roomName: RoomName) => {
 		draft.collapsedRooms = draft.collapsedRooms.includes(roomName)
 			? draft.collapsedRooms.filter((room) => room !== roomName)
 			: [...draft.collapsedRooms, roomName];
+	});
+};
+
+export const bundleMode = (): BundleMode =>
+	settingsStore[0].bundleMode === "remixed" ? "remixed" : "normal";
+
+export const setBundleMode = (mode: BundleMode) => {
+	const [, setState] = settingsStore;
+
+	setState((draft) => {
+		draft.bundleMode = mode;
 	});
 };

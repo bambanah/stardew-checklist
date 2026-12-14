@@ -1,5 +1,9 @@
-import { BUNDLES } from "@/constants/bundles";
-import { filledSlots, storeId } from "@/store/bundle-logic";
+import {
+	filledSlots,
+	isSlotFilled,
+	shortBundleName,
+	slotAlternatives,
+} from "@/store/bundle-logic";
 import {
 	activeVariant,
 	getItemSeasons,
@@ -7,28 +11,18 @@ import {
 	storedItemsIn,
 } from "@/store/item-store";
 import { settingsStore } from "@/store/settings-store";
-import type {
-	BundleItem as BundleItemType,
-	BundleName,
-	BundleSlot,
-} from "@/types";
+import type { BundleItem as BundleItemType, BundleName } from "@/types";
 import { FaSolidCircleCheck } from "solid-icons/fa";
 import { For, Show } from "solid-js";
 import BundleItem from "./BundleItem";
-import BundleNameContainer from "./atoms/BundleNameContainer";
+import BundleCard from "./atoms/BundleCard";
 import Button from "./atoms/Button";
-import Display from "./atoms/Display";
 import ProgressBar from "./atoms/ProgressBar";
 
 interface Props {
 	id: BundleName;
-	onChange?: () => void;
+	onReselect?: () => void;
 }
-
-const isGroup = (
-	slot: BundleSlot,
-): slot is { one_of: readonly BundleItemType[] } =>
-	typeof slot === "object" && "one_of" in slot;
 
 export default function Bundle(props: Props) {
 	const [settings] = settingsStore;
@@ -44,27 +38,20 @@ export default function Bundle(props: Props) {
 
 	const filteredSlots = () =>
 		variant().items.filter((slot) =>
-			(isGroup(slot) ? slot.one_of : [slot]).some(matchesSeason),
+			slotAlternatives(slot).some(matchesSeason),
 		);
 
-	const isGroupFilled = (group: readonly BundleItemType[]) =>
-		group.some((item) => storedItemsIn(props.id).includes(storeId(item)));
-
 	return (
-		<div
+		<BundleCard
 			class={[
-				"bundle-items-container box-content flex w-full flex-col gap-2 p-1 transition-[border,background-color,box-shadow] sm:w-[23rem]",
+				"transition-[border,background-color,box-shadow]",
 				isBundleComplete(props.id) ? "shadow-none" : "shadow-lg",
 			]}
-		>
-			<BundleNameContainer>
-				<Display size="sm">
-					{BUNDLES[props.id].name.replace(" Bundle", "")} ({filled().toString()}
-					/{variant().items_required.toString()})
-				</Display>
+			title={`${shortBundleName(props.id)} (${filled()}/${variant().items_required})`}
+			headerEnd={
 				<div class="flex items-center gap-2">
-					{props.onChange && (
-						<Button class="text-sm" onClick={() => props.onChange?.()}>
+					{props.onReselect && (
+						<Button class="text-sm" onClick={() => props.onReselect?.()}>
 							Change
 						</Button>
 					)}
@@ -75,7 +62,8 @@ export default function Bundle(props: Props) {
 						/>
 					)}
 				</div>
-			</BundleNameContainer>
+			}
+		>
 			<Show when={shown() < variant().items.length}>
 				<p class="text-center font-display text-stone-700">
 					{shown()} of these {variant().items.length} appear in your save
@@ -101,28 +89,31 @@ export default function Bundle(props: Props) {
 				>
 					<For each={filteredSlots()}>
 						{(slot) =>
-							isGroup(slot) ? (
+							slotAlternatives(slot).length > 1 ? (
 								<div class="relative mt-2 flex flex-wrap justify-center gap-1 rounded-md border-2 border-dashed border-[#bc6131] px-1 pt-2">
 									<span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#fab05a] px-1 font-display text-sm text-stone-700">
 										one of
 									</span>
-									<For each={slot.one_of}>
+									<For each={slotAlternatives(slot)}>
 										{(item) => (
 											<BundleItem
 												item={item}
 												bundleName={props.id}
-												slotFilled={isGroupFilled(slot.one_of)}
+												slotFilled={isSlotFilled(slot, storedItemsIn(props.id))}
 											/>
 										)}
 									</For>
 								</div>
 							) : (
-								<BundleItem item={slot} bundleName={props.id} />
+								<BundleItem
+									item={slotAlternatives(slot)[0]}
+									bundleName={props.id}
+								/>
 							)
 						}
 					</For>
 				</Show>
 			</div>
-		</div>
+		</BundleCard>
 	);
 }

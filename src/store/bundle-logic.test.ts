@@ -3,10 +3,10 @@ import { BUNDLES } from "@/constants/bundles";
 import type { BundleName } from "@/types";
 import {
 	filledSlots,
-	flattenSlots,
 	isBundleCompleteFor,
 	isRoomCompleteFor,
 	resolveBundle,
+	slotAlternatives,
 	storeId,
 } from "./bundle-logic";
 
@@ -14,7 +14,7 @@ const everyItemStored = () =>
 	Object.fromEntries(
 		(Object.keys(BUNDLES) as BundleName[]).map((id) => [
 			id,
-			flattenSlots(resolveBundle(id, "remixed").items).map(storeId),
+			resolveBundle(id, "remixed").items.flatMap(slotAlternatives).map(storeId),
 		]),
 	);
 
