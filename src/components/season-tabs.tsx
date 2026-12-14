@@ -37,7 +37,9 @@ export default function SeasonTabs() {
 							onClick={() => setFilterSeason(season)}
 						>
 							<SeasonIcon season={season} />
-							<span class="hidden capitalize sm:inline">{season}</span>
+							<span aria-hidden="true" class="hidden capitalize sm:inline">
+								{season}
+							</span>
 							<span class="rounded-full bg-stone-800 px-1.5 text-xs text-white sm:px-2">
 								{seasonPlan(getSeasonItems(), season, searchQuery()).count}
 							</span>

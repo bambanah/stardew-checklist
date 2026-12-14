@@ -64,6 +64,7 @@ export default function BundleItem(props: Props) {
 	return (
 		<>
 			<button
+				aria-pressed={isStored() ? "true" : "false"}
 				onClick={() =>
 					isStored()
 						? unstoreItem(props.bundleName, itemStoreId())
