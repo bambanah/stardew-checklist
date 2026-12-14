@@ -127,6 +127,30 @@ export const ITEMS = {
 		skills: ["foraging"],
 		source: "Chopping Trees; Drop from Slimes (floors 41-79)",
 	},
+	moss: {
+		name: "Moss",
+		seasons: [],
+		skills: ["foraging"],
+		source: "Grows on mature trees; collect with any tool",
+	},
+	fiber: {
+		name: "Fiber",
+		seasons: [],
+		skills: ["foraging"],
+		source: "Cutting Weeds; Fiber Seeds",
+	},
+	acorn: {
+		name: "Acorn",
+		seasons: [],
+		skills: ["foraging"],
+		source: "Shaking or chopping Oak Trees",
+	},
+	maple_seed: {
+		name: "Maple Seed",
+		seasons: [],
+		skills: ["foraging"],
+		source: "Shaking or chopping Maple Trees",
+	},
 	coconut: {
 		name: "Coconut",
 		seasons: [],
@@ -212,6 +236,18 @@ export const ITEMS = {
 		skills: ["farming"],
 		source: "Spring Crops",
 	},
+	kale: {
+		name: "Kale",
+		seasons: ["spring"],
+		skills: ["farming"],
+		source: "Spring Crops",
+	},
+	carrot: {
+		name: "Carrot",
+		seasons: ["spring"],
+		skills: ["farming"],
+		source: "Spring Crops (Carrot Seeds from Seed Spots and Artifact Spots)",
+	},
 	hops: {
 		name: "Hops",
 		seasons: ["summer"],
@@ -242,6 +278,13 @@ export const ITEMS = {
 		skills: ["farming"],
 		source: "Summer Crops",
 	},
+	summer_squash: {
+		name: "Summer Squash",
+		seasons: ["summer"],
+		skills: ["farming"],
+		source:
+			"Summer Crops (Summer Squash Seeds from Seed Spots and Artifact Spots)",
+	},
 	corn: {
 		name: "Corn",
 		seasons: ["summer", "fall"],
@@ -265,6 +308,12 @@ export const ITEMS = {
 		seasons: ["fall"],
 		skills: ["farming"],
 		source: "Fall Crops",
+	},
+	broccoli: {
+		name: "Broccoli",
+		seasons: ["fall"],
+		skills: ["farming"],
+		source: "Fall Crops (Broccoli Seeds from Seed Spots and Artifact Spots)",
 	},
 	ancient_fruit: {
 		name: "Ancient Fruit",
@@ -985,6 +1034,44 @@ export const ITEMS = {
 		seasons: [],
 		skills: ["farming"],
 		source: "Mill product from Wheat; Sold by Pierre's",
+	},
+	prize_ticket: {
+		name: "Prize Ticket",
+		seasons: [],
+		skills: [],
+		source: "Completing Quests and Special Orders",
+	},
+	mystery_box: {
+		name: "Mystery Box",
+		seasons: [],
+		skills: [],
+		source:
+			"Fishing, Mining, Combat and Artifact Spots once unlocked; Prize Machine",
+	},
+	jack_o_lantern: {
+		name: "Jack-O-Lantern",
+		seasons: ["fall"],
+		skills: [],
+		source: "Pierre's shop at the Spirit's Eve festival; Crafting",
+	},
+	plum_pudding: {
+		name: "Plum Pudding",
+		seasons: [],
+		skills: [],
+		source: "Cooking product (recipe from The Queen of Sauce, Winter 7 Year 1)",
+	},
+	stuffing: {
+		name: "Stuffing",
+		seasons: [],
+		skills: [],
+		source: "Cooking product (recipe from Pam at 7 hearts); Festival of Ice",
+	},
+	powdermelon: {
+		name: "Powdermelon",
+		seasons: ["winter"],
+		skills: ["farming"],
+		source:
+			"Winter Crops (Powdermelon Seeds from Seed Spots and Artifact Spots)",
 	},
 	"2500_gold": {
 		name: "2,500 Gold",

@@ -21,12 +21,18 @@ export type BundleItem =
 			quantity?: number;
 			quality?: Quality;
 	  };
-export type Bundle = {
-	name: string;
-	reward: string | readonly [string, string];
+export type BundleSlot = BundleItem | { one_of: readonly BundleItem[] };
+
+export type BundleVariant = {
+	items: readonly BundleSlot[];
+	items_shown?: number;
 	items_required: number;
-	items: readonly BundleItem[];
-	items_remixed?: readonly BundleItem[];
+	reward: string;
+};
+
+export type Bundle = BundleVariant & {
+	name: string;
+	remixed?: Partial<BundleVariant>;
 };
 
 export type Item = {
@@ -37,15 +43,13 @@ export type Item = {
 	iconPath?: string;
 };
 
-type RoomBundles = readonly (BundleName | readonly BundleName[])[];
+export type RoomSlot = BundleName | readonly BundleName[];
+
 export type Room = {
 	name: string;
 	reward: string;
 	bundles: readonly BundleName[];
-	remixed_bundles?:
-		| RoomBundles
-		| {
-				total: number;
-				bundles: RoomBundles;
-		  };
+	remixed?:
+		| { slots: readonly RoomSlot[] }
+		| { pick: number; pool: readonly BundleName[] };
 };

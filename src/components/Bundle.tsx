@@ -1,10 +1,10 @@
 import {
+	type NormalBundle,
 	bundleStore,
 	getItemSeasons,
 	isBundleComplete,
 } from "@/store/item-store";
 import { settingsStore } from "@/store/settings-store";
-import type { Bundle, BundleName } from "@/types";
 import { FaSolidCircleCheck } from "solid-icons/fa";
 import { For, Show } from "solid-js";
 import BundleItem from "./BundleItem";
@@ -13,7 +13,7 @@ import Display from "./atoms/Display";
 import ProgressBar from "./atoms/ProgressBar";
 
 interface Props {
-	bundle: Bundle & { id: BundleName };
+	bundle: NormalBundle;
 }
 
 export default function Bundle(props: Props) {
