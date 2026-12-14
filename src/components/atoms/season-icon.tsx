@@ -12,28 +12,28 @@ const SeasonIcon = (props: Props) => {
 			<img
 				src="/images/spring-season-icon.png"
 				class={["w-8 sm:w-6", props.class]}
-				title="Spring"
+				alt="Spring"
 			/>
 		),
 		summer: (
 			<img
 				src="/images/summer-season-icon.png"
 				class={["w-8 sm:w-6", props.class]}
-				title="Summer"
+				alt="Summer"
 			/>
 		),
 		fall: (
 			<img
 				src="/images/fall-season-icon.png"
 				class={["w-8 sm:w-6", props.class]}
-				title="Fall"
+				alt="Fall"
 			/>
 		),
 		winter: (
 			<img
 				src="/images/winter-season-icon.png"
 				class={["w-8 sm:w-6", props.class]}
-				title="Winter"
+				alt="Winter"
 			/>
 		),
 	};

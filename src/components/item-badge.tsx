@@ -28,21 +28,19 @@ const ItemBadge = (props: Props) => {
 					props.class,
 				]}
 			>
-				<ItemIcon
-					itemName={props.itemName}
-					imgSrc={url()}
-					shouldFade={shouldFade()}
-				/>
+				<ItemIcon imgSrc={url()} shouldFade={shouldFade()} />
 				{props.quality && props.quality !== "regular" && (
 					<img
 						class="absolute -bottom-0 -left-0 w-[40px]"
 						src={`/images/${props.quality}-quality-icon.png`}
+						alt={`${props.quality[0].toUpperCase()}${props.quality.slice(1)} quality`}
 					/>
 				)}
 				{props.itemStored && (
 					<img
 						class="absolute top-0 z-10 m-auto w-[48px] opacity-40 rendering-pixelated"
 						src={`/images/cross.png`}
+						alt=""
 					/>
 				)}
 				{props.quantity && props.quantity > 1 && (

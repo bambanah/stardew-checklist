@@ -1,6 +1,5 @@
 interface Props {
 	imgSrc: string;
-	itemName: string;
 	shouldFade?: boolean;
 }
 
@@ -12,7 +11,7 @@ const ItemIcon = (props: Props) => {
 				"w-full transition-opacity rendering-pixelated",
 				props.shouldFade && "opacity-50",
 			]}
-			aria-label={props.itemName}
+			alt=""
 		/>
 	);
 };
