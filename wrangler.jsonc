@@ -2,6 +2,8 @@
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "stardew-checklist",
 	"compatibility_date": "2026-12-01",
+	"workers_dev": false,
+	"routes": [{ "pattern": "stardew.lachie.xyz", "custom_domain": true }],
 	"preview_urls": true,
 	"assets": {
 		"directory": "./dist",
