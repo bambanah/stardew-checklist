@@ -350,7 +350,7 @@ export const ITEMS = {
 		source: "Fish Pond product from most Fish",
 	},
 	aged_roe: {
-		name: "Roe",
+		name: "Aged Roe",
 		seasons: [],
 		skills: ["farming"],
 		source: "Preserves Jar product from Roe",

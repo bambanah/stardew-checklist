@@ -201,7 +201,7 @@ export const BUNDLES = {
 	},
 	river_fish: {
 		name: "River Fish Bundle",
-		reward: "Bait (30)",
+		reward: "Deluxe Bait (30)",
 		items: ["sunfish", "catfish", "shad", "tiger_trout"],
 		items_required: 4,
 	},
@@ -219,7 +219,7 @@ export const BUNDLES = {
 	},
 	night_fishing: {
 		name: "Night Fishing Bundle",
-		reward: "Small Glow Ring",
+		reward: "Glow Ring",
 		items: ["walleye", "bream", "eel"],
 		items_required: 3,
 	},
@@ -242,13 +242,13 @@ export const BUNDLES = {
 	},
 	specialty_fish: {
 		name: "Specialty Fish Bundle",
-		reward: ["Dish O' The Sea (5)", "Dish O' The Sea"],
+		reward: "Dish O' The Sea (5)",
 		items: ["pufferfish", "ghostfish", "sandfish", "woodskip"],
 		items_required: 4,
 	},
 	quality_fish: {
 		name: "Quality Fish Bundle",
-		reward: "Dish O' The Sea",
+		reward: "Dish O' The Sea (5)",
 		items: [],
 		items_remixed: [
 			{ item: "largemouth_bass", quality: "gold" },
@@ -260,7 +260,7 @@ export const BUNDLES = {
 	},
 	master_fishers: {
 		name: "Master Fisher's Bundle",
-		reward: "Dish O' The Sea",
+		reward: "Dish O' The Sea (5)",
 		items: [],
 		items_remixed: ["lava_eel", "scorpion_carp", "octopus", "blobfish"],
 		items_required: 2,
@@ -311,7 +311,7 @@ export const BUNDLES = {
 	},
 	engineers: {
 		name: "Engineer's Bundle",
-		reward: "Furnace",
+		reward: "Furnace (2)",
 		items: [],
 		items_remixed: [
 			"iridium_ore",
@@ -401,7 +401,7 @@ export const BUNDLES = {
 		items_remixed: [
 			{ item: "salmonberry", quantity: 50 },
 			{ item: "blackberry", quantity: 50 },
-			{ item: "wild_plum", quantity: 20 },
+			{ item: "wild_plum", quantity: 15 },
 		],
 		items_required: 2,
 	},
@@ -447,7 +447,7 @@ export const BUNDLES = {
 			{ item: "wine", quality: "silver" },
 			"dinosaur_mayonnaise",
 			"prismatic_shard",
-			{ item: "ancient_fruit", quality: "gold" },
+			{ item: "ancient_fruit", quality: "gold", quantity: 5 },
 			{ item: "void_salmon", quality: "gold" },
 			"caviar",
 		],
