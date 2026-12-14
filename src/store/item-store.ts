@@ -1,12 +1,5 @@
 import { ROOMS } from "@/constants/rooms";
-import { ITEMS } from "@/constants/items";
-import type {
-	BundleItem,
-	BundleName,
-	RemixedSelections,
-	Room,
-	RoomName,
-} from "@/types";
+import type { BundleName, RemixedSelections, Room, RoomName } from "@/types";
 import {
 	type BundleEntry,
 	isBundleCompleteFor,
@@ -14,8 +7,10 @@ import {
 	resolveBundle,
 	roomEntries,
 	selectedPoolBundles,
+	slotAlternatives,
 } from "./bundle-logic";
-import { bundleMode } from "./settings-store";
+import { matchesSearch, outstandingItems } from "./season-logic";
+import { bundleMode, searchQuery } from "./settings-store";
 import { persistentStore } from "./utils";
 
 type ItemStore = { [key in BundleName]?: string[] };
@@ -119,6 +114,17 @@ export const isRoomComplete = (roomName: RoomName) =>
 export const getRoomEntries = (roomName: RoomName) =>
 	roomEntries(roomName, bundleMode(), remixedSelections[0]);
 
-export const getItemSeasons = (item: BundleItem) => {
-	return [...ITEMS[typeof item === "string" ? item : item.item].seasons];
-};
+export const getOutstandingItems = () =>
+	outstandingItems(bundleMode(), remixedSelections[0], activeItemStore()[0]);
+
+export const bundleMatchesSearch = (bundleName: BundleName) =>
+	activeVariant(bundleName).items.some((slot) =>
+		slotAlternatives(slot).some((item) =>
+			matchesSearch(searchQuery(), item, bundleName),
+		),
+	);
+
+export const roomMatchesSearch = (roomName: RoomName) =>
+	getRoomEntries(roomName).some(
+		(entry) => entry.kind === "bundle" && bundleMatchesSearch(entry.id),
+	);

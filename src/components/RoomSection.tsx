@@ -4,7 +4,11 @@ import {
 	isRoomComplete,
 } from "@/store/item-store";
 import type { RoomEntry } from "@/store/bundle-logic";
-import { settingsStore, toggleRoomCollapsed } from "@/store/settings-store";
+import {
+	isSearching,
+	settingsStore,
+	toggleRoomCollapsed,
+} from "@/store/settings-store";
 import type { Room, RoomName } from "@/types";
 import { BiSolidBadgeCheck } from "solid-icons/bi";
 import { FaSolidChevronDown } from "solid-icons/fa";
@@ -31,7 +35,8 @@ const ofKind = <K extends RoomEntry["kind"]>(entry: RoomEntry, kind: K) =>
 export default function RoomSection(props: Props) {
 	const [settings] = settingsStore;
 
-	const isCollapsed = () => settings.collapsedRooms.includes(props.room.id);
+	const isCollapsed = () =>
+		!isSearching() && settings.collapsedRooms.includes(props.room.id);
 
 	return (
 		<div class="border-menu bundle-background flex flex-col p-2 md:p-4">
@@ -74,7 +79,7 @@ export default function RoomSection(props: Props) {
 									/>
 								)}
 							</Show>
-							<Show when={ofKind(entry(), "slot-unselected")}>
+							<Show when={!isSearching() && ofKind(entry(), "slot-unselected")}>
 								{(slot) => (
 									<SlotPicker
 										room={props.room.id}
@@ -83,7 +88,7 @@ export default function RoomSection(props: Props) {
 									/>
 								)}
 							</Show>
-							<Show when={ofKind(entry(), "pool-unselected")}>
+							<Show when={!isSearching() && ofKind(entry(), "pool-unselected")}>
 								{(pool) => (
 									<PoolPicker
 										room={props.room.id}
