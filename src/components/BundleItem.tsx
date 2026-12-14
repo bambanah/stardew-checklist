@@ -7,6 +7,7 @@ import {
 } from "@/store/item-store";
 import type { BundleItem, BundleName, Item } from "@/types";
 import ItemBadge from "./ItemBadge";
+import SeasonMarkers from "./SeasonMarkers";
 import ItemTooltip from "./atoms/ItemTooltip";
 
 interface Props {
@@ -69,7 +70,7 @@ export default function BundleItem(props: Props) {
 						: storeItem(props.bundleName, itemStoreId())
 				}
 				class={[
-					"group flex items-center justify-between gap-2 rounded-sm p-2 transition-[color,fill] duration-75 md:p-1",
+					"group relative flex items-center justify-between gap-2 rounded-sm p-2 transition-[color,fill] duration-75 md:p-1",
 					(isDone() || isStored()) && "fill-stone-500 text-stone-500",
 				]}
 				onMouseEnter={showTooltip}
@@ -84,6 +85,7 @@ export default function BundleItem(props: Props) {
 					itemStored={isStored()}
 					bundleComplete={isDone()}
 				/>
+				<SeasonMarkers item={props.item} />
 			</button>
 			<ItemTooltip ref={tooltipRef} item={itemDetails()} />
 		</>
