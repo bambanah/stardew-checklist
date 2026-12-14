@@ -5,13 +5,13 @@
 	"scripts": {
 		"dev": "vite",
 		"build": "vite build",
-		"preview": "pnpm build && wrangler dev",
-		"cf:deploy": "pnpm build && wrangler deploy",
-		"cf:preview": "pnpm build && wrangler preview",
 		"typecheck": "tsc",
-		"prepare": "husky",
-		"lint": "eslint . --fix",
-		"fetch-missing": "tsx scripts/fetch-missing-images.ts"
+		"lint": "eslint .",
+		"lint:fix": "eslint . --fix",
+		"format": "prettier . --check",
+		"format:write": "prettier . --write",
+		"fetch-missing": "tsx scripts/fetch-missing-images.ts",
+		"prepare": "husky"
 	},
 	"dependencies": {
 		"@fontsource/inter": "5.3.2",
@@ -44,8 +44,5 @@
 	"engines": {
 		"node": ">=22.12.0"
 	},
-	"lint-staged": {
-		"*": "prettier --ignore-unknown --write",
-		"*.{ts,tsx}": "eslint --fix"
-	}
+	"packageManager": "pnpm@12.29.0+sha512.deae9ae2928a517c74b622f46829a861265c024d8a26f0900d551a894f026951b8c3a8bfa09cccda152d354adae29fdea33667f67ad6b19c079450a5239a2871"
 }
