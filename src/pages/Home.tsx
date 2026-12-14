@@ -5,9 +5,11 @@ import SeasonIcon from "@/components/atoms/SeasonIcon";
 import { ROOMS } from "@/constants/rooms";
 import { SEASONS } from "@/constants/seasons";
 import Layout from "@/layouts/Layout";
-import { bundleMode } from "@/store/item-store";
-import { settingsStore } from "@/store/settings-store";
-import type { BundleMode } from "@/store/bundle-logic";
+import {
+	bundleMode,
+	setBundleMode,
+	settingsStore,
+} from "@/store/settings-store";
 import { RoomName, Season } from "@/types";
 import { For, Show } from "solid-js";
 
@@ -17,12 +19,6 @@ export default function Home() {
 	const setActiveSeason = (season?: Season) => {
 		setSettings((draft) => {
 			draft.filterSeason = season;
-		});
-	};
-
-	const setBundleMode = (mode: BundleMode) => {
-		setSettings((draft) => {
-			draft.bundleMode = mode;
 		});
 	};
 

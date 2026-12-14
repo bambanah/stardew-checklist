@@ -53,3 +53,12 @@ export type Room = {
 		| { slots: readonly RoomSlot[] }
 		| { pick: number; pool: readonly BundleName[] };
 };
+
+export type BundleMode = "normal" | "remixed";
+
+export type RemixedSelections = {
+	slots: { [room in RoomName]?: { [slotIndex: number]: BundleName } };
+	pools: { [room in RoomName]?: readonly BundleName[] };
+};
+
+export type StoredItems = { [bundle in BundleName]?: readonly string[] };

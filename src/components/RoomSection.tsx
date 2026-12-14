@@ -1,16 +1,14 @@
-import type { RoomEntry } from "@/store/bundle-logic";
 import {
-	bundleMode,
-	clearSlot,
+	clearSelection,
 	getRoomEntries,
 	isRoomComplete,
-	togglePoolBundle,
 } from "@/store/item-store";
+import type { RoomEntry } from "@/store/bundle-logic";
 import { settingsStore, toggleRoomCollapsed } from "@/store/settings-store";
 import type { Room, RoomName } from "@/types";
 import { BiSolidBadgeCheck } from "solid-icons/bi";
 import { FaSolidChevronDown } from "solid-icons/fa";
-import { For } from "solid-js";
+import { For, Show } from "solid-js";
 import Bundle from "./Bundle";
 import PoolPicker from "./PoolPicker";
 import SlotPicker from "./SlotPicker";
@@ -20,28 +18,20 @@ interface Props {
 	room: Room & { id: RoomName };
 }
 
-type BundleEntry = Extract<RoomEntry, { kind: "bundle" }>;
+const entryKey = (entry: RoomEntry) =>
+	entry.kind === "bundle"
+		? `bundle:${entry.id}`
+		: entry.kind === "slot-unselected"
+			? `slot:${entry.slotIndex}`
+			: "pool";
+
+const ofKind = <K extends RoomEntry["kind"]>(entry: RoomEntry, kind: K) =>
+	entry.kind === kind ? (entry as Extract<RoomEntry, { kind: K }>) : undefined;
 
 export default function RoomSection(props: Props) {
 	const [settings] = settingsStore;
 
 	const isCollapsed = () => settings.collapsedRooms.includes(props.room.id);
-
-	const isChangeable = (entry: BundleEntry) => {
-		const remixed = props.room.remixed;
-		if (bundleMode() !== "remixed" || !remixed) return false;
-		if ("pool" in remixed) return true;
-		const slot = remixed.slots[entry.slotIndex];
-		return typeof slot !== "string" && slot.length > 1;
-	};
-
-	const changeSelection = (entry: BundleEntry) => {
-		if (props.room.remixed && "pool" in props.room.remixed) {
-			togglePoolBundle(props.room.id, entry.id);
-		} else {
-			clearSlot(props.room.id, entry.slotIndex);
-		}
-	};
 
 	return (
 		<div class="border-menu bundle-background flex flex-col p-2 md:p-4">
@@ -69,29 +59,41 @@ export default function RoomSection(props: Props) {
 						: "max-h-[500rem] pt-4 opacity-100",
 				]}
 			>
-				<For each={getRoomEntries(props.room.id)}>
-					{(entry) =>
-						entry.kind === "bundle" ? (
-							<Bundle
-								id={entry.id}
-								onChange={
-									isChangeable(entry) ? () => changeSelection(entry) : undefined
-								}
-							/>
-						) : entry.kind === "unselected" ? (
-							<SlotPicker
-								room={props.room.id}
-								slotIndex={entry.slotIndex}
-								options={entry.options}
-							/>
-						) : (
-							<PoolPicker
-								room={props.room.id}
-								remaining={entry.remaining}
-								pool={entry.pool}
-							/>
-						)
-					}
+				<For each={getRoomEntries(props.room.id)} keyed={entryKey}>
+					{(entry) => (
+						<>
+							<Show when={ofKind(entry(), "bundle")}>
+								{(bundle) => (
+									<Bundle
+										id={bundle().id}
+										onReselect={
+											bundle().selection === "fixed"
+												? undefined
+												: () => clearSelection(props.room.id, bundle())
+										}
+									/>
+								)}
+							</Show>
+							<Show when={ofKind(entry(), "slot-unselected")}>
+								{(slot) => (
+									<SlotPicker
+										room={props.room.id}
+										slotIndex={slot().slotIndex}
+										options={slot().options}
+									/>
+								)}
+							</Show>
+							<Show when={ofKind(entry(), "pool-unselected")}>
+								{(pool) => (
+									<PoolPicker
+										room={props.room.id}
+										remaining={pool().remaining}
+										unselected={pool().unselected}
+									/>
+								)}
+							</Show>
+						</>
+					)}
 				</For>
 			</div>
 		</div>

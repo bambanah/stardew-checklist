@@ -1,38 +1,36 @@
 import { ROOMS } from "@/constants/rooms";
 import { ITEMS } from "@/constants/items";
-import type { BundleItem, BundleName, Room, RoomName } from "@/types";
+import type {
+	BundleItem,
+	BundleName,
+	RemixedSelections,
+	Room,
+	RoomName,
+} from "@/types";
 import {
-	type BundleMode,
-	type RemixedSelections,
+	type BundleEntry,
 	isBundleCompleteFor,
 	isRoomCompleteFor,
 	resolveBundle,
 	roomEntries,
+	selectedPoolBundles,
 } from "./bundle-logic";
-import { settingsStore } from "./settings-store";
+import { bundleMode } from "./settings-store";
 import { persistentStore } from "./utils";
 
 type ItemStore = { [key in BundleName]?: string[] };
 
-export const bundleStore = persistentStore<ItemStore>("storedItems", {});
+const normalItemStore = persistentStore<ItemStore>("storedItems", {});
 
-export const remixedItemStore = persistentStore<ItemStore>(
-	"storedItemsRemixed",
-	{},
-);
+const remixedItemStore = persistentStore<ItemStore>("storedItemsRemixed", {});
 
-export const remixedSelections = persistentStore<RemixedSelections>(
+const remixedSelections = persistentStore<RemixedSelections>(
 	"remixedSelections",
 	{ slots: {}, pools: {} },
 );
 
-const [settings] = settingsStore;
-
-export const bundleMode = (): BundleMode =>
-	settings.bundleMode === "remixed" ? "remixed" : "normal";
-
 const activeItemStore = () =>
-	bundleMode() === "remixed" ? remixedItemStore : bundleStore;
+	bundleMode() === "remixed" ? remixedItemStore : normalItemStore;
 
 export const storedItemsIn = (bundleName: BundleName): readonly string[] =>
 	activeItemStore()[0][bundleName] ?? [];
@@ -65,20 +63,18 @@ export const selectSlot = (
 	const [, setSelections] = remixedSelections;
 
 	setSelections((draft) => {
-		draft.slots[roomName] = {
-			...draft.slots[roomName],
-			[slotIndex]: bundleName,
-		};
+		const slots = draft.slots[roomName];
+		if (slots) slots[slotIndex] = bundleName;
+		else draft.slots[roomName] = { [slotIndex]: bundleName };
 	});
 };
 
-export const clearSlot = (roomName: RoomName, slotIndex: number) => {
+const clearSlot = (roomName: RoomName, slotIndex: number) => {
 	const [, setSelections] = remixedSelections;
 
 	setSelections((draft) => {
-		const slots = { ...draft.slots[roomName] };
-		delete slots[slotIndex];
-		draft.slots[roomName] = slots;
+		const slots = draft.slots[roomName];
+		if (slots) delete slots[slotIndex];
 	});
 };
 
@@ -88,17 +84,22 @@ export const togglePoolBundle = (
 ) => {
 	const room: Room = ROOMS[roomName];
 	if (!room.remixed || !("pool" in room.remixed)) return;
-	const { pick } = room.remixed;
+	const { pick, pool } = room.remixed;
 	const [, setSelections] = remixedSelections;
 
 	setSelections((draft) => {
 		const selected = draft.pools[roomName] ?? [];
 		if (selected.includes(bundleName)) {
 			draft.pools[roomName] = selected.filter((id) => id !== bundleName);
-		} else if (selected.length < pick) {
+		} else if (selectedPoolBundles(pool, selected).length < pick) {
 			draft.pools[roomName] = [...selected, bundleName];
 		}
 	});
+};
+
+export const clearSelection = (roomName: RoomName, entry: BundleEntry) => {
+	if (entry.selection === "pool") togglePoolBundle(roomName, entry.id);
+	else if (entry.selection === "slot") clearSlot(roomName, entry.slotIndex);
 };
 
 export const activeVariant = (bundleName: BundleName) =>
