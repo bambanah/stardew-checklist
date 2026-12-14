@@ -1,7 +1,6 @@
 import { getBundlesInRoom, isRoomComplete } from "@/store/item-store";
 import { settingsStore, toggleRoomCollapsed } from "@/store/settings-store";
 import type { Room, RoomName } from "@/types";
-import classNames from "classnames";
 import { BiSolidBadgeCheck } from "solid-icons/bi";
 import { FaSolidChevronDown } from "solid-icons/fa";
 import { For } from "solid-js";
@@ -18,21 +17,14 @@ export default function RoomSection(props: Props) {
 	const isCollapsed = () => settings.collapsedRooms.includes(props.room.id);
 
 	return (
-		<div
-			class={classNames([
-				"border-menu bundle-background flex flex-col p-2 md:p-4",
-			])}
-		>
+		<div class="border-menu bundle-background flex flex-col p-2 md:p-4">
 			<button
 				class="mx-auto flex w-full items-center gap-2"
 				onClick={() => toggleRoomCollapsed(props.room.id)}
 			>
 				<FaSolidChevronDown
 					size="24"
-					class={classNames([
-						"transition-transform",
-						isCollapsed() && "-rotate-90",
-					])}
+					class={["transition-transform", isCollapsed() && "-rotate-90"]}
 				/>
 				<Display>{props.room.name}</Display>
 				{isRoomComplete(props.room.id) && (
@@ -43,12 +35,12 @@ export default function RoomSection(props: Props) {
 				)}
 			</button>
 			<div
-				class={classNames([
+				class={[
 					"box-border flex flex-wrap items-start justify-center gap-2 overflow-hidden transition-[max-height,padding,opacity] md:gap-y-4",
 					isCollapsed()
 						? "max-h-0 p-0 opacity-0"
 						: "max-h-[500rem] pt-4 opacity-100",
-				])}
+				]}
 			>
 				<For each={getBundlesInRoom(props.room)}>
 					{(bundle) => <Bundle bundle={bundle} />}

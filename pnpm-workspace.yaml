@@ -1,0 +1,4 @@
+allowBuilds:
+  esbuild: true
+patchedDependencies:
+  solid-icons@2.0.0: patches/solid-icons@2.0.0.patch

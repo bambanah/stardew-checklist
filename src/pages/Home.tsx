@@ -7,14 +7,15 @@ import { SEASONS } from "@/constants/seasons";
 import Layout from "@/layouts/Layout";
 import { settingsStore } from "@/store/settings-store";
 import { RoomName, Season } from "@/types";
-import classNames from "classnames";
 import { For, Show } from "solid-js";
 
 export default function Home() {
 	const [settings, setSettings] = settingsStore;
 
 	const setActiveSeason = (season?: Season) => {
-		setSettings({ ...settings, filterSeason: season });
+		setSettings((draft) => {
+			draft.filterSeason = season;
+		});
 	};
 
 	return (
@@ -38,11 +39,11 @@ export default function Home() {
 											? setActiveSeason()
 											: setActiveSeason(season)
 									}
-									class={classNames([
+									class={[
 										settings.filterSeason &&
 											settings.filterSeason !== season &&
 											"opacity-50",
-									])}
+									]}
 								>
 									<SeasonIcon season={season} />
 									<span class="hidden sm:inline">
@@ -52,16 +53,10 @@ export default function Home() {
 							)}
 						</For>
 						<Button
-							class={classNames([
-								"mx-8",
-								!settings.filterSeasonExclusive && "opacity-60",
-							])}
+							class={["mx-8", !settings.filterSeasonExclusive && "opacity-60"]}
 							onClick={() =>
-								setSettings({
-									...settings,
-									filterSeasonExclusive: settings.filterSeasonExclusive
-										? undefined
-										: true,
+								setSettings((draft) => {
+									draft.filterSeasonExclusive = !draft.filterSeasonExclusive;
 								})
 							}
 						>

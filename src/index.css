@@ -1,11 +1,50 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+	--font-sans: InterVariable, Inter, ui-sans-serif, system-ui, sans-serif;
+	--font-display: PatuaOneVariable, "Patua One", ui-serif, Georgia, serif;
+	--font-mono: "Share Tech Mono", VT323, ui-monospace, monospace;
+	--font-stardew: Stardew, ui-serif, Georgia, serif;
+	--color-stardew-yellow-500: #ffffcc;
+	--color-stardew-yellow-600: #fafabf;
+}
+
+@utility rendering-pixelated {
+	image-rendering: pixelated;
+}
+
+@utility border-tooltip {
+	border-image: url("/images/tooltip-background.png");
+	border-width: 8px 8px 6px 6px;
+	border-image-slice: 4 4 3 3 fill;
+	border-radius: 10px;
+
+	@apply border-[#dc7b05] bg-[#fdbc6e];
+}
 
 body {
 	@apply m-0 p-0;
-	@apply bg-[#108afb] bg-stardew-background bg-cover bg-fixed rendering-pixelated;
+	@apply bg-[#108afb] bg-cover bg-fixed rendering-pixelated;
 	@apply fill-stone-700 text-stone-700;
+	background-image: url("/images/stardewbackground.png");
+}
+
+@font-face {
+	font-family: "Stardew";
+	src: url("/fonts/stardew-valley.woff") format("woff");
+	font-weight: 600;
+	font-style: normal;
+}
+
+@font-face {
+	font-family: "Stardew";
+	src:
+		url("/fonts/svbold-webfont.woff2") format("woff2"),
+		url("/fonts/svbold-webfont.woff") format("woff");
+	font-weight: 700;
+	font-style: normal;
 }
 
 @layer components {
@@ -57,15 +96,6 @@ body {
 		@apply bg-[#fadc97];
 	}
 
-	.border-tooltip {
-		border-image: url("/images/tooltip-background.png");
-		border-width: 8px 8px 6px 6px;
-		border-image-slice: 4 4 3 3 fill;
-		border-radius: 10px;
-
-		@apply border-[#dc7b05] bg-[#fdbc6e];
-	}
-
 	.border-progress {
 		@apply border-tooltip;
 		border-image-slice: 3 4 3 3 fill;
@@ -78,20 +108,5 @@ body {
 		border-radius: 10px;
 
 		@apply border-[#dc7b05] bg-[#fdbc6e];
-	}
-
-	@font-face {
-		font-family: "Stardew";
-		src: url("/fonts/stardew-valley.woff") format("woff");
-		font-weight: 600;
-		font-style: normal;
-	}
-
-	@font-face {
-		font-family: "Stardew";
-		src: url("/fonts/svbold-webfont.woff2") format("woff2"),
-			url("/fonts/svbold-webfont.woff") format("woff");
-		font-weight: 700;
-		font-style: normal;
 	}
 }

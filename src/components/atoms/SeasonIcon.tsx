@@ -1,39 +1,38 @@
 import { Season } from "@/types";
-import classNames from "classnames";
-import { JSXElement } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 interface Props {
 	season: Season;
-	class?: string;
+	class?: JSX.ClassValue;
 }
 
 const SeasonIcon = (props: Props) => {
-	const seasonIcons: Record<Season, JSXElement> = {
+	const seasonIcons: Record<Season, JSX.Element> = {
 		spring: (
 			<img
 				src="/images/spring_season_icon.png"
-				class={classNames(["w-8 sm:w-6", props.class])}
+				class={["w-8 sm:w-6", props.class]}
 				title="Spring"
 			/>
 		),
 		summer: (
 			<img
 				src="/images/summer_season_icon.png"
-				class={classNames(["w-8 sm:w-6", props.class])}
+				class={["w-8 sm:w-6", props.class]}
 				title="Summer"
 			/>
 		),
 		fall: (
 			<img
 				src="/images/fall_season_icon.png"
-				class={classNames(["w-8 sm:w-6", props.class])}
+				class={["w-8 sm:w-6", props.class]}
 				title="Fall"
 			/>
 		),
 		winter: (
 			<img
 				src="/images/winter_season_icon.png"
-				class={classNames(["w-8 sm:w-6", props.class])}
+				class={["w-8 sm:w-6", props.class]}
 				title="Winter"
 			/>
 		),

@@ -1,7 +1,7 @@
-import { JSXElement } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 interface Props {
-	children: JSXElement | JSXElement[];
+	children: JSX.Element | JSX.Element[];
 }
 
 const BundleNameContainer = (props: Props) => {

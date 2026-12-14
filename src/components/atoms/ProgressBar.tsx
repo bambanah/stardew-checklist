@@ -1,21 +1,16 @@
-import classNames from "classnames";
+import type { JSX } from "@solidjs/web";
 
 interface Props {
 	value: number;
 	max: number;
-	class?: string;
+	class?: JSX.ClassValue;
 }
 
 const ProgressBar = (props: Props) => {
 	return (
-		<div
-			class={classNames([
-				"border-progress w-full transition-opacity",
-				props.class,
-			])}
-		>
+		<div class={["border-progress w-full transition-opacity", props.class]}>
 			<div
-				class={classNames(["h-2 bg-[#158efc] transition-[width]"])}
+				class="h-2 bg-[#158efc] transition-[width]"
 				style={{
 					width: `${(props.value / props.max) * 100}%`,
 				}}

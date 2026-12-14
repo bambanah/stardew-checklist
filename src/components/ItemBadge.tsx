@@ -1,14 +1,13 @@
 import { Quality } from "@/types";
-import classNames from "classnames";
-import { lazy } from "solid-js";
-const ItemIcon = lazy(() => import("./atoms/ItemIcon"));
+import type { JSX } from "@solidjs/web";
+import ItemIcon from "./atoms/ItemIcon";
 
 interface Props {
 	itemName: string;
 	iconPath?: string;
 	quality?: Quality;
 	quantity?: number;
-	class?: string;
+	class?: JSX.ClassValue;
 	itemStored?: boolean;
 	bundleComplete?: boolean;
 }
@@ -27,11 +26,11 @@ const ItemBadge = (props: Props) => {
 	return (
 		<div class="flex w-20 flex-col items-center">
 			<div
-				class={classNames([
+				class={[
 					"relative h-[57px] w-[57px] transition-colors",
 					shouldFade() ? "item-container-empty" : "item-container-full",
 					props.class,
-				])}
+				]}
 			>
 				<ItemIcon
 					itemName={props.itemName}
@@ -52,15 +51,15 @@ const ItemBadge = (props: Props) => {
 				)}
 				{props.quantity && props.quantity > 1 && (
 					<span
-						class={classNames([
+						class={[
 							"absolute -bottom-[6px] left-0 flex h-full w-full items-end justify-end font-mono text-xl font-bold text-stone-100",
 							shouldFade() && "saturate-50",
-						])}
+						]}
 						style={{
 							"text-shadow": ["1px 1px", "-1px 1px", "1px -1px", "-1px -1px"]
 								.map(
 									(pos) =>
-										`${pos} 2px rgba(0,0,0,${shouldFade() ? "0.4" : "0.8"})`
+										`${pos} 2px rgba(0,0,0,${shouldFade() ? "0.4" : "0.8"})`,
 								)
 								.join(", "),
 						}}
@@ -69,7 +68,7 @@ const ItemBadge = (props: Props) => {
 					</span>
 				)}
 			</div>
-			<p class="w-24 overflow-hidden overflow-ellipsis whitespace-nowrap px-1 font-display">
+			<p class="w-24 overflow-hidden px-1 font-display text-ellipsis whitespace-nowrap">
 				{props.itemName}
 			</p>
 		</div>

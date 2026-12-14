@@ -5,7 +5,6 @@ import {
 } from "@/store/item-store";
 import { settingsStore } from "@/store/settings-store";
 import type { Bundle, BundleName } from "@/types";
-import classNames from "classnames";
 import { FaSolidCircleCheck } from "solid-icons/fa";
 import { For, Show } from "solid-js";
 import BundleItem from "./BundleItem";
@@ -29,15 +28,15 @@ export default function Bundle(props: Props) {
 				!settings.filterSeason ||
 				(!settings.filterSeasonExclusive &&
 					getItemSeasons(item).length === 0) ||
-				getItemSeasons(item).includes(settings.filterSeason)
+				getItemSeasons(item).includes(settings.filterSeason),
 		);
 
 	return (
 		<div
-			class={classNames([
-				"bundle-items-container p box-content flex w-full flex-col gap-2 p-1 transition-[border,background-color,box-shadow] sm:w-[23rem]",
+			class={[
+				"bundle-items-container box-content flex w-full flex-col gap-2 p-1 transition-[border,background-color,box-shadow] sm:w-[23rem]",
 				isBundleComplete(props.bundle.id) ? "shadow-none" : "shadow-lg",
-			])}
+			]}
 		>
 			<BundleNameContainer>
 				<Display size="sm">
@@ -54,10 +53,10 @@ export default function Bundle(props: Props) {
 			</BundleNameContainer>
 
 			<div
-				class={classNames([
+				class={[
 					"transition-[max-height,opacity]",
 					isBundleComplete(props.bundle.id) ? "opacity-25" : "",
-				])}
+				]}
 			>
 				<ProgressBar
 					value={itemsStoredInBundle()}
