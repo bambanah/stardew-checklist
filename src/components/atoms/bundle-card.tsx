@@ -18,7 +18,9 @@ const BundleCard = (props: Props) => {
 			]}
 		>
 			<BundleNameContainer>
-				<Display size="sm">{props.title}</Display>
+				<Display level={3} size="sm">
+					{props.title}
+				</Display>
 				{props.headerEnd}
 			</BundleNameContainer>
 			{props.children}
