@@ -52,7 +52,9 @@ export default function SeasonPlan(props: Props) {
 						<For each={plan().byBundle}>
 							{([bundle, entries]) => (
 								<div class="bundle-items-container flex flex-col gap-1 p-2">
-									<Display size="sm">{shortBundleName(bundle)}</Display>
+									<Display level={3} size="sm">
+										{shortBundleName(bundle)}
+									</Display>
 									<div class="flex flex-wrap gap-1">
 										<For each={entries}>
 											{(entry) => (

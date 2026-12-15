@@ -1,8 +1,11 @@
-import type { JSX } from "@solidjs/web";
+import { Dynamic, type JSX } from "@solidjs/web";
 
 type Size = "xs" | "sm" | "md" | "lg" | "xl";
 
+export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
+
 export interface HeadingProps {
+	level?: HeadingLevel;
 	size?: Size;
 	children: JSX.Element;
 	class?: JSX.ClassValue;
@@ -18,9 +21,12 @@ const Heading = (props: HeadingProps) => {
 	};
 
 	return (
-		<h1 class={[sizeStyles[props.size ?? "md"], props.class ?? "font-serif"]}>
+		<Dynamic
+			component={`h${props.level ?? 2}`}
+			class={[sizeStyles[props.size ?? "md"], props.class ?? "font-serif"]}
+		>
 			{props.children}
-		</h1>
+		</Dynamic>
 	);
 };
 
