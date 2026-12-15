@@ -8,7 +8,9 @@ interface Props {
 const Layout = (props: Props) => {
 	return (
 		<>
-			<main class="mx-auto w-full max-w-7xl pb-4 sm:p-4">{props.children}</main>
+			<main class="mx-auto w-full max-w-7xl pb-4 sm:px-4">
+				{props.children}
+			</main>
 		</>
 	);
 };

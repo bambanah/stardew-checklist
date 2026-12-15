@@ -1,7 +1,6 @@
 import RoomSection from "@/components/room-section";
 import SeasonPlan from "@/components/season-plan";
 import SeasonTabs from "@/components/season-tabs";
-import Display from "@/components/atoms/display";
 import { ROOMS } from "@/constants/rooms";
 import Layout from "@/layouts/layout";
 import { roomMatchesSearch } from "@/store/item-store";
@@ -14,14 +13,6 @@ export default function Home() {
 
 	return (
 		<Layout>
-			<div class="mx-auto py-8 text-center">
-				<Display
-					size="xl"
-					class="text-stone-100 drop-shadow-[2px_2px_4px_rgba(0,0,0,0.8)]"
-				>
-					Bundle Checklist
-				</Display>
-			</div>
 			<SeasonTabs />
 			<Show
 				when={settings.filterSeason}
