@@ -33,6 +33,8 @@ const ItemBadge = (props: Props) => {
 					<img
 						class="absolute -bottom-0 -left-0 w-[40px]"
 						src={`/images/${props.quality}-quality-icon.png`}
+						width={48}
+						height={48}
 						alt={`${props.quality[0].toUpperCase()}${props.quality.slice(1)} quality`}
 					/>
 				)}
@@ -40,6 +42,8 @@ const ItemBadge = (props: Props) => {
 					<img
 						class="absolute top-0 z-10 m-auto w-[48px] opacity-40 rendering-pixelated"
 						src={`/images/cross.png`}
+						width={14}
+						height={15}
 						alt=""
 					/>
 				)}

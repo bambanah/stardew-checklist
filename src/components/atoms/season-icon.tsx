@@ -11,6 +11,8 @@ const SeasonIcon = (props: Props) => {
 		spring: (
 			<img
 				src="/images/spring-season-icon.png"
+				width={48}
+				height={32}
 				class={["w-8 sm:w-6", props.class]}
 				alt="Spring"
 			/>
@@ -18,6 +20,8 @@ const SeasonIcon = (props: Props) => {
 		summer: (
 			<img
 				src="/images/summer-season-icon.png"
+				width={48}
+				height={32}
 				class={["w-8 sm:w-6", props.class]}
 				alt="Summer"
 			/>
@@ -25,6 +29,8 @@ const SeasonIcon = (props: Props) => {
 		fall: (
 			<img
 				src="/images/fall-season-icon.png"
+				width={48}
+				height={32}
 				class={["w-8 sm:w-6", props.class]}
 				alt="Fall"
 			/>
@@ -32,6 +38,8 @@ const SeasonIcon = (props: Props) => {
 		winter: (
 			<img
 				src="/images/winter-season-icon.png"
+				width={48}
+				height={32}
 				class={["w-8 sm:w-6", props.class]}
 				alt="Winter"
 			/>
