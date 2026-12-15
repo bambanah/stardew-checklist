@@ -18,6 +18,8 @@ export default function SeasonMarkers(props: Props) {
 					{(season) => (
 						<img
 							src={`/images/${season}-season-icon.png`}
+							width={48}
+							height={32}
 							alt={season}
 							class="w-3.5 drop-shadow rendering-pixelated"
 						/>
