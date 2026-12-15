@@ -12,7 +12,7 @@ import {
 import type { Room, RoomName } from "@/types";
 import { BiSolidBadgeCheck } from "solid-icons/bi";
 import { FaSolidChevronDown } from "solid-icons/fa";
-import { For, Show } from "solid-js";
+import { createSignal, For, Show } from "solid-js";
 import Bundle from "./bundle";
 import PoolPicker from "./pool-picker";
 import SlotPicker from "./slot-picker";
@@ -38,8 +38,11 @@ export default function RoomSection(props: Props) {
 	const isCollapsed = () =>
 		!isSearching() && settings.collapsedRooms.includes(props.room.id);
 
+	const [settledCollapsed, setSettledCollapsed] = createSignal(isCollapsed());
+	const showContent = () => !isCollapsed() || !settledCollapsed();
+
 	return (
-		<div class="border-menu bundle-background flex flex-col p-2 md:p-4">
+		<div class="border-menu bundle-background flex flex-col p-2 content-auto md:p-4">
 			<button
 				class="mx-auto flex w-full items-center gap-2"
 				onClick={() => toggleRoomCollapsed(props.room.id)}
@@ -63,43 +66,54 @@ export default function RoomSection(props: Props) {
 						? "max-h-0 p-0 opacity-0"
 						: "max-h-[500rem] pt-4 opacity-100",
 				]}
+				onTransitionEnd={(e) => {
+					if (e.target === e.currentTarget && e.propertyName === "opacity") {
+						setSettledCollapsed(isCollapsed());
+					}
+				}}
 			>
-				<For each={getRoomEntries(props.room.id)} keyed={entryKey}>
-					{(entry) => (
-						<>
-							<Show when={ofKind(entry(), "bundle")}>
-								{(bundle) => (
-									<Bundle
-										id={bundle().id}
-										onReselect={
-											bundle().selection === "fixed"
-												? undefined
-												: () => clearSelection(props.room.id, bundle())
-										}
-									/>
-								)}
-							</Show>
-							<Show when={!isSearching() && ofKind(entry(), "slot-unselected")}>
-								{(slot) => (
-									<SlotPicker
-										room={props.room.id}
-										slotIndex={slot().slotIndex}
-										options={slot().options}
-									/>
-								)}
-							</Show>
-							<Show when={!isSearching() && ofKind(entry(), "pool-unselected")}>
-								{(pool) => (
-									<PoolPicker
-										room={props.room.id}
-										remaining={pool().remaining}
-										unselected={pool().unselected}
-									/>
-								)}
-							</Show>
-						</>
-					)}
-				</For>
+				<Show when={showContent()}>
+					<For each={getRoomEntries(props.room.id)} keyed={entryKey}>
+						{(entry) => (
+							<>
+								<Show when={ofKind(entry(), "bundle")}>
+									{(bundle) => (
+										<Bundle
+											id={bundle().id}
+											onReselect={
+												bundle().selection === "fixed"
+													? undefined
+													: () => clearSelection(props.room.id, bundle())
+											}
+										/>
+									)}
+								</Show>
+								<Show
+									when={!isSearching() && ofKind(entry(), "slot-unselected")}
+								>
+									{(slot) => (
+										<SlotPicker
+											room={props.room.id}
+											slotIndex={slot().slotIndex}
+											options={slot().options}
+										/>
+									)}
+								</Show>
+								<Show
+									when={!isSearching() && ofKind(entry(), "pool-unselected")}
+								>
+									{(pool) => (
+										<PoolPicker
+											room={props.room.id}
+											remaining={pool().remaining}
+											unselected={pool().unselected}
+										/>
+									)}
+								</Show>
+							</>
+						)}
+					</For>
+				</Show>
 			</div>
 		</div>
 	);

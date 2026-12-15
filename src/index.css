@@ -22,6 +22,15 @@
 	image-rendering: pixelated;
 }
 
+@utility content-auto {
+	content-visibility: auto;
+	contain-intrinsic-block-size: auto 1500px;
+
+	@variant md {
+		contain-intrinsic-block-size: auto 650px;
+	}
+}
+
 @utility border-tooltip {
 	border-image: url("/images/tooltip-background.png");
 	border-width: 8px 8px 6px 6px;

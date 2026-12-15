@@ -6,6 +6,8 @@ import {
 	unstoreItem,
 } from "@/store/item-store";
 import type { BundleItem, BundleName, Item } from "@/types";
+import { Portal, type JSX } from "@solidjs/web";
+import { createSignal, Show } from "solid-js";
 import ItemBadge from "./item-badge";
 import SeasonMarkers from "./season-markers";
 import ItemTooltip from "./atoms/item-tooltip";
@@ -17,8 +19,6 @@ interface Props {
 }
 
 export default function BundleItem(props: Props) {
-	let tooltipRef: HTMLDivElement | undefined;
-
 	const itemId = () =>
 		typeof props.item === "string" ? props.item : props.item.item;
 	const itemStoreId = () =>
@@ -36,29 +36,27 @@ export default function BundleItem(props: Props) {
 
 	const isDone = () => isBundleComplete(props.bundleName) || props.slotFilled;
 
+	const [tooltipStyle, setTooltipStyle] = createSignal<JSX.CSSProperties>();
+
 	const showTooltip = (e: MouseEvent) => {
 		e.preventDefault();
 
-		if (!tooltipRef) return;
-
 		if (e.type === "mouseleave") {
-			tooltipRef.style.display = "none";
+			setTooltipStyle(undefined);
 			return;
 		}
 
 		const gapToCursor = 10;
 		const rightMargin = 280;
+		const nearRightEdge = e.pageX > document.body.clientWidth - rightMargin;
 
-		if (e.pageX > document.body.clientWidth - rightMargin) {
-			tooltipRef.style.left = "inherit";
-			tooltipRef.style.right = document.body.clientWidth - e.pageX + "px";
-		} else {
-			tooltipRef.style.left = e.pageX + "px";
-			tooltipRef.style.right = "inherit";
-		}
-
-		tooltipRef.style.top = e.pageY + gapToCursor + "px";
-		tooltipRef.style.display = "block";
+		setTooltipStyle({
+			left: nearRightEdge ? "inherit" : `${e.pageX}px`,
+			right: nearRightEdge
+				? `${document.body.clientWidth - e.pageX}px`
+				: "inherit",
+			top: `${e.pageY + gapToCursor}px`,
+		});
 	};
 
 	return (
@@ -88,7 +86,13 @@ export default function BundleItem(props: Props) {
 				/>
 				<SeasonMarkers item={props.item} />
 			</button>
-			<ItemTooltip ref={tooltipRef} item={itemDetails()} />
+			<Show when={tooltipStyle()}>
+				{(style) => (
+					<Portal>
+						<ItemTooltip style={style()} item={itemDetails()} />
+					</Portal>
+				)}
+			</Show>
 		</>
 	);
 }

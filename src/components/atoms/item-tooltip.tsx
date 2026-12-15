@@ -1,9 +1,10 @@
 import { Item } from "@/types";
-import { For, type Ref } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { For } from "solid-js";
 
 interface Props {
 	item: Item;
-	ref?: Ref<HTMLDivElement>;
+	style?: JSX.CSSProperties;
 }
 
 const ItemTooltip = (props: Props) => {
@@ -11,8 +12,8 @@ const ItemTooltip = (props: Props) => {
 
 	return (
 		<div
-			ref={props.ref}
-			class="absolute top-10 z-50 box-border hidden max-w-[18rem] min-w-[10rem] flex-col gap-2 border-tooltip p-1 pt-0 text-left font-display font-light whitespace-pre-line text-stone-800 shadow-xl"
+			style={props.style}
+			class="absolute top-10 z-50 box-border block max-w-[18rem] min-w-[10rem] flex-col gap-2 border-tooltip p-1 pt-0 text-left font-display font-light whitespace-pre-line text-stone-800 shadow-xl"
 		>
 			<h2 class="text-lg font-semibold">{props.item.name}</h2>
 
