@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { BUNDLES } from "@/constants/bundles";
-import type { BundleName } from "@/types";
+import type { BundleMode, BundleName, StoredItems } from "@/types";
 import {
 	filledSlots,
 	isBundleCompleteFor,
@@ -54,6 +54,36 @@ describe("bundle completion", () => {
 });
 
 describe("room completion", () => {
+	it("needs the extra SVE items only when SVE bundles are on", () => {
+		const selections = { slots: {}, pools: {} };
+		const vanillaItems = Object.fromEntries(
+			(Object.keys(BUNDLES) as BundleName[]).map((id) => [
+				id,
+				resolveBundle(id, "normal")
+					.items.flatMap(slotAlternatives)
+					.map(storeId),
+			]),
+		);
+		const withSveFish = {
+			...vanillaItems,
+			river_fish: [...vanillaItems.river_fish, "minnow", "goldfish"],
+			lake_fish: [...vanillaItems.lake_fish, "tadpole"],
+			ocean_fish: [...vanillaItems.ocean_fish, "starfish"],
+			night_fishing: [...vanillaItems.night_fishing, "frog"],
+			specialty_fish: [
+				...vanillaItems.specialty_fish,
+				"king_salmon",
+				"butterfish",
+			],
+		};
+		const isComplete = (mode: BundleMode, stored: StoredItems) =>
+			isRoomCompleteFor("fish_tank", mode, selections, stored);
+
+		expect(isComplete("normal", vanillaItems)).toBe(true);
+		expect(isComplete("sve", vanillaItems)).toBe(false);
+		expect(isComplete("sve", withSveFish)).toBe(true);
+	});
+
 	it("keeps a remixed slot room incomplete until every slot is selected and complete", () => {
 		const stored = everyItemStored();
 

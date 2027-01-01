@@ -5,7 +5,11 @@ import { expect, it } from "vitest";
 
 it("keeps every bundle variant and pool room internally consistent", () => {
 	for (const [id, bundle] of Object.entries<Bundle>(BUNDLES)) {
-		for (const variant of [bundle, { ...bundle, ...bundle.remixed }]) {
+		for (const variant of [
+			{ ...bundle, ...bundle.sve },
+			bundle,
+			{ ...bundle, ...bundle.remixed },
+		]) {
 			const shown = variant.items_shown ?? variant.items.length;
 			expect(variant.items_required, id).toBeLessThanOrEqual(shown);
 			expect(shown, id).toBeLessThanOrEqual(variant.items.length);

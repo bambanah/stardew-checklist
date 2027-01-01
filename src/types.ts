@@ -32,6 +32,7 @@ export type BundleVariant = {
 
 export type Bundle = BundleVariant & {
 	name: string;
+	sve?: Partial<BundleVariant>;
 	remixed?: Partial<BundleVariant>;
 };
 
@@ -54,7 +55,7 @@ export type Room = {
 		| { pick: number; pool: readonly BundleName[] };
 };
 
-export type BundleMode = "normal" | "remixed";
+export type BundleMode = "normal" | "sve" | "remixed";
 
 export type RemixedSelections = {
 	slots: { [room in RoomName]?: { [slotIndex: number]: BundleName } };
