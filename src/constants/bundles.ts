@@ -22,12 +22,26 @@ export const BUNDLES = {
 		reward: "Summer Seeds (30)",
 		items: ["grape", "spice_berry", "sweet_pea"],
 		items_required: 3,
+		sve: {
+			items: ["grape", "spice_berry", "sweet_pea", "red_baneberry"],
+			items_required: 4,
+		},
 	},
 	fall_foraging: {
 		name: "Fall Foraging Bundle",
 		reward: "Fall Seeds (30)",
 		items: ["common_mushroom", "wild_plum", "hazelnut", "blackberry"],
 		items_required: 4,
+		sve: {
+			items: [
+				"common_mushroom",
+				"wild_plum",
+				"hazelnut",
+				"blackberry",
+				"mushroom_colony",
+			],
+			items_required: 5,
+		},
 	},
 	winter_foraging: {
 		name: "Winter Foraging Bundle",
@@ -37,6 +51,16 @@ export const BUNDLES = {
 		remixed: {
 			items: ["winter_root", "crystal_fruit", "snow_yam", "crocus", "holly"],
 			items_shown: 4,
+		},
+		sve: {
+			items: [
+				"winter_root",
+				"crystal_fruit",
+				"snow_yam",
+				"crocus",
+				"bearberry",
+			],
+			items_required: 5,
 		},
 	},
 	construction: {
@@ -49,6 +73,15 @@ export const BUNDLES = {
 			{ item: "hardwood", quantity: 10 },
 		],
 		items_required: 4,
+		sve: {
+			items: [
+				{ item: "wood", quantity: 499 },
+				{ item: "clay", quantity: 10 },
+				{ item: "stone", quantity: 199 },
+				{ item: "hardwood", quantity: 30 },
+			],
+			items_required: 4,
+		},
 	},
 	sticky: {
 		name: "Sticky Bundle",
@@ -83,6 +116,20 @@ export const BUNDLES = {
 			"morel",
 		],
 		items_required: 5,
+		sve: {
+			items: [
+				"coconut",
+				"cactus_fruit",
+				"cave_carrot",
+				"red_mushroom",
+				"purple_mushroom",
+				"fir_wax",
+				"birch_water",
+				"pine_tar",
+				"poison_mushroom",
+			],
+			items_required: 8,
+		},
 	},
 	wild_medicine: {
 		name: "Wild Medicine Bundle",
@@ -111,6 +158,10 @@ export const BUNDLES = {
 			],
 			items_shown: 4,
 		},
+		sve: {
+			items: ["parsnip", "green_bean", "cauliflower", "potato", "cucumber"],
+			items_required: 5,
+		},
 	},
 	summer_crops: {
 		name: "Summer Crops Bundle",
@@ -121,6 +172,10 @@ export const BUNDLES = {
 			items: ["tomato", "hot_pepper", "blueberry", "melon", "summer_squash"],
 			items_shown: 4,
 		},
+		sve: {
+			items: ["tomato", "hot_pepper", "blueberry", "melon", "butternut_squash"],
+			items_required: 5,
+		},
 	},
 	fall_crops: {
 		name: "Fall Crops Bundle",
@@ -130,6 +185,10 @@ export const BUNDLES = {
 		remixed: {
 			items: ["corn", "eggplant", "pumpkin", "yam", "broccoli"],
 			items_shown: 4,
+		},
+		sve: {
+			items: ["corn", "eggplant", "pumpkin", "yam", "sweet_potato"],
+			items_required: 5,
 		},
 	},
 	quality_crops: {
@@ -169,6 +228,18 @@ export const BUNDLES = {
 				{ item: "corn", quantity: 5, quality: "gold" },
 			],
 			items_shown: 4,
+		},
+		sve: {
+			items: [
+				{ item: "parsnip", quantity: 5, quality: "gold" },
+				{ item: "melon", quantity: 5, quality: "gold" },
+				{ item: "pumpkin", quantity: 5, quality: "gold" },
+				{ item: "corn", quantity: 5, quality: "gold" },
+				{ item: "cucumber", quantity: 5, quality: "gold" },
+				{ item: "butternut_squash", quantity: 5, quality: "gold" },
+				{ item: "sweet_potato", quantity: 5, quality: "gold" },
+			],
+			items_required: 5,
 		},
 	},
 	rare_crops: {
@@ -224,6 +295,22 @@ export const BUNDLES = {
 			"cherry",
 		],
 		items_required: 6,
+		sve: {
+			items: [
+				"truffle_oil",
+				"cloth",
+				"goat_cheese",
+				"cheese",
+				"honey",
+				"jelly",
+				"butter",
+				"apricot",
+				"orange",
+				"nectarine",
+				"pear",
+			],
+			items_required: 8,
+		},
 	},
 	brewers: {
 		name: "Brewer's Bundle",
@@ -236,24 +323,47 @@ export const BUNDLES = {
 		reward: "Deluxe Bait (30)",
 		items: ["sunfish", "catfish", "shad", "tiger_trout"],
 		items_required: 4,
+		sve: {
+			items: [
+				"sunfish",
+				"catfish",
+				"shad",
+				"tiger_trout",
+				"minnow",
+				"goldfish",
+			],
+			items_required: 6,
+		},
 	},
 	lake_fish: {
 		name: "Lake Fish Bundle",
 		reward: "Dressed Spinner",
 		items: ["largemouth_bass", "carp", "bullhead", "sturgeon"],
 		items_required: 4,
+		sve: {
+			items: ["largemouth_bass", "carp", "bullhead", "sturgeon", "tadpole"],
+			items_required: 5,
+		},
 	},
 	ocean_fish: {
 		name: "Ocean Fish Bundle",
 		reward: "Warp Totem: Beach (5)",
 		items: ["sardine", "tuna", "red_snapper", "tilapia"],
 		items_required: 4,
+		sve: {
+			items: ["sardine", "tuna", "red_snapper", "tilapia", "starfish"],
+			items_required: 5,
+		},
 	},
 	night_fishing: {
 		name: "Night Fishing Bundle",
 		reward: "Glow Ring",
 		items: ["walleye", "bream", "eel"],
 		items_required: 3,
+		sve: {
+			items: ["walleye", "bream", "eel", "frog"],
+			items_required: 4,
+		},
 	},
 	crab_pot: {
 		name: "Crab Pot Bundle",
@@ -277,6 +387,17 @@ export const BUNDLES = {
 		reward: "Dish O' The Sea (5)",
 		items: ["pufferfish", "ghostfish", "sandfish", "woodskip"],
 		items_required: 4,
+		sve: {
+			items: [
+				"pufferfish",
+				"ghostfish",
+				"sandfish",
+				"woodskip",
+				"king_salmon",
+				"butterfish",
+			],
+			items_required: 6,
+		},
 	},
 	quality_fish: {
 		name: "Quality Fish Bundle",
@@ -356,6 +477,18 @@ export const BUNDLES = {
 			"fried_egg",
 		],
 		items_required: 6,
+		sve: {
+			items: [
+				"maple_syrup",
+				"fiddlehead_fern",
+				"truffle",
+				"poppy",
+				"maki_roll",
+				"fried_egg",
+				"candy",
+			],
+			items_required: 7,
+		},
 	},
 	dye: {
 		name: "Dye Bundle",
@@ -379,12 +512,34 @@ export const BUNDLES = {
 				{ one_of: ["red_cabbage", "iridium_bar"] },
 			],
 		},
+		sve: {
+			items: [
+				"red_mushroom",
+				"sea_urchin",
+				"sunflower",
+				"duck_feather",
+				"aquamarine",
+				"red_cabbage",
+				"persimmon",
+			],
+			items_required: 7,
+		},
 	},
 	field_research: {
 		name: "Field Research Bundle",
 		reward: "Recycling Machine",
 		items: ["purple_mushroom", "nautilus_shell", "chub", "frozen_geode"],
 		items_required: 4,
+		sve: {
+			items: [
+				"purple_mushroom",
+				"nautilus_shell",
+				"chub",
+				"frozen_geode",
+				"amber",
+			],
+			items_required: 5,
+		},
 	},
 	fodder: {
 		name: "Fodder Bundle",
@@ -401,6 +556,16 @@ export const BUNDLES = {
 		reward: "Gold Bar (5)",
 		items: ["oak_resin", "wine", "rabbits_foot", "pomegranate"],
 		items_required: 4,
+		sve: {
+			items: [
+				"oak_resin",
+				"wine",
+				"rabbits_foot",
+				"pomegranate",
+				"four_leaf_clover",
+			],
+			items_required: 5,
+		},
 	},
 	childrens: {
 		name: "Children's Bundle",

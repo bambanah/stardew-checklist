@@ -1073,6 +1073,153 @@ export const ITEMS = {
 		source:
 			"Winter Crops (Powdermelon Seeds from Seed Spots and Artifact Spots)",
 	},
+	clay: {
+		name: "Clay",
+		seasons: [],
+		skills: ["foraging"],
+		source: "Tilling soil, sand and Artifact Spots; Geodes",
+	},
+	red_baneberry: {
+		name: "Red Baneberry",
+		seasons: ["summer"],
+		skills: ["foraging"],
+		source: "Summer Foraging in the Secret Woods",
+	},
+	mushroom_colony: {
+		name: "Mushroom Colony",
+		seasons: ["fall"],
+		skills: ["foraging"],
+		source: "Fall Foraging in the Secret Woods and Forest West",
+	},
+	bearberry: {
+		name: "Bearberry",
+		seasons: ["winter"],
+		skills: ["foraging"],
+		source: "Winter Foraging in the Secret Woods",
+	},
+	fir_wax: {
+		name: "Fir Wax",
+		seasons: [],
+		skills: ["foraging"],
+		source: "Harvested from fir trees using a Tapper; Bear Shop in Forest West",
+	},
+	birch_water: {
+		name: "Birch Water",
+		seasons: [],
+		skills: ["foraging"],
+		source:
+			"Harvested from birch trees using a Tapper; Bear Shop in Forest West",
+	},
+	poison_mushroom: {
+		name: "Poison Mushroom",
+		seasons: ["summer", "fall"],
+		skills: ["foraging"],
+		source: "Summer and Fall Foraging in the Secret Woods",
+	},
+	cucumber: {
+		name: "Cucumber",
+		seasons: ["spring"],
+		skills: ["farming"],
+		source: "Spring Crops",
+	},
+	butternut_squash: {
+		name: "Butternut Squash",
+		seasons: ["summer"],
+		skills: ["farming"],
+		source: "Summer Crops",
+	},
+	sweet_potato: {
+		name: "Sweet Potato",
+		seasons: ["fall"],
+		skills: ["farming"],
+		source: "Fall Crops",
+	},
+	butter: {
+		name: "Butter",
+		seasons: [],
+		skills: ["farming"],
+		source: "Milk in Butter Churner",
+	},
+	nectarine: {
+		name: "Nectarine",
+		seasons: ["summer"],
+		skills: ["farming"],
+		source: "Nectarine Trees during Summer",
+	},
+	pear: {
+		name: "Pear",
+		seasons: ["spring"],
+		skills: ["farming"],
+		source: "Pear Trees during Spring",
+	},
+	minnow: {
+		name: "Minnow",
+		seasons: ["spring", "summer", "fall", "winter"],
+		skills: ["fishing"],
+		source: "River and Mountain Lake | Sunny | 6am-6pm | All Seasons",
+	},
+	goldfish: {
+		name: "Goldfish",
+		seasons: ["spring"],
+		skills: ["fishing"],
+		source:
+			"Pelican Town River and Blue Moon Vineyard | Sunny | 10am-5pm | Spring",
+	},
+	tadpole: {
+		name: "Tadpole",
+		seasons: ["spring", "summer"],
+		skills: ["fishing"],
+		source: "Mountain Lake | Any Weather | Anytime | Spring and Summer",
+	},
+	starfish: {
+		name: "Starfish",
+		seasons: ["spring", "summer", "winter"],
+		skills: ["fishing"],
+		source: "Ocean | Any Weather | 6am-10pm | Spring, Summer and Winter",
+	},
+	frog: {
+		name: "Frog",
+		seasons: ["spring", "summer"],
+		skills: ["fishing"],
+		source: "Mountain Lake | Rainy | 6pm-2am | Spring and Summer",
+	},
+	king_salmon: {
+		name: "King Salmon",
+		seasons: ["spring", "summer"],
+		skills: ["fishing"],
+		source: "Forest West | Any Weather | 6am-8pm | Spring and Summer",
+	},
+	butterfish: {
+		name: "Butterfish",
+		seasons: ["spring", "summer", "fall"],
+		skills: ["fishing"],
+		source:
+			"Shearwater Bridge, or Forest West in Summer | Sunny | Anytime | Spring, Summer and Fall",
+	},
+	candy: {
+		name: "Candy",
+		seasons: [],
+		skills: [],
+		source: "Acquired by Cooking (recipe source: The Saloon)",
+	},
+	amber: {
+		name: "Amber",
+		seasons: [],
+		skills: ["foraging"],
+		source: "Artifact Spots",
+	},
+	four_leaf_clover: {
+		name: "Four Leaf Clover",
+		seasons: ["spring", "summer"],
+		skills: ["foraging"],
+		source: "Spring and Summer Foraging in the Secret Woods and Forest West",
+	},
+	persimmon: {
+		name: "Persimmon",
+		seasons: ["fall"],
+		skills: ["farming"],
+		source: "Persimmon Trees during Fall",
+	},
 	"2500_gold": {
 		name: "2,500 Gold",
 		seasons: [],

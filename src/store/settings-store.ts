@@ -3,7 +3,8 @@ import { createSignal } from "solid-js";
 import type { BundleMode, RoomName, Season } from "@/types";
 
 export type Settings = {
-	bundleMode: BundleMode;
+	bundleMode: Exclude<BundleMode, "sve">;
+	sveBundles?: boolean;
 	collapsedRooms: RoomName[];
 	filterSeason?: Season;
 };
@@ -23,10 +24,21 @@ export const toggleRoomCollapsed = (roomName: RoomName) => {
 	});
 };
 
-export const bundleMode = (): BundleMode =>
-	settingsStore[0].bundleMode === "remixed" ? "remixed" : "normal";
+export const bundleMode = (): BundleMode => {
+	const [settings] = settingsStore;
+	if (settings.bundleMode === "remixed") return "remixed";
+	return settings.sveBundles ? "sve" : "normal";
+};
 
-export const setBundleMode = (mode: BundleMode) => {
+export const setSveBundles = (enabled: boolean) => {
+	const [, setState] = settingsStore;
+
+	setState((draft) => {
+		draft.sveBundles = enabled;
+	});
+};
+
+export const setBundleMode = (mode: Settings["bundleMode"]) => {
 	const [, setState] = settingsStore;
 
 	setState((draft) => {

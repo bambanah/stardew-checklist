@@ -30,9 +30,7 @@ export const resolveBundle = (
 	mode: BundleMode,
 ): BundleVariant => {
 	const bundle: Bundle = BUNDLES[id];
-	return mode === "remixed" && bundle.remixed
-		? { ...bundle, ...bundle.remixed }
-		: bundle;
+	return mode === "normal" ? bundle : { ...bundle, ...bundle[mode] };
 };
 
 export const filledSlots = (
@@ -78,7 +76,7 @@ export const roomEntries = (
 	selections: RemixedSelections,
 ): RoomEntry[] => {
 	const room: Room = ROOMS[roomName];
-	if (mode === "normal" || !room.remixed) {
+	if (mode !== "remixed" || !room.remixed) {
 		return room.bundles.map((id, slotIndex) => ({
 			kind: "bundle",
 			id,
